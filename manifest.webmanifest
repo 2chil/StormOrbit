@@ -1,0 +1,16 @@
+{
+  "name": "StormOrbit — DRAFT SWPPP & Stormwater Inspection Builder",
+  "short_name": "StormOrbit",
+  "description": "Draft a construction SWPPP and EPA CGP-style stormwater inspection logs with photos and vector PDF export. 100% browser-local — nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060a11",
+  "theme_color": "#060a11",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

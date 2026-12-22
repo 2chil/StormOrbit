@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StormOrbit — Free Local SWPPP &amp; Stormwater Inspection Builder</title>
+<meta name="description" content="Draft a construction SWPPP with a BMP checklist, spill, training and corrective-action sections, and create EPA CGP-style inspection reports with photos. 100% local PDF." />
+<link rel="canonical" href="https://runlocaltools.com/StormOrbit/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#060a11" />
+<meta property="og:site_name" content="StormOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="StormOrbit — DRAFT SWPPP &amp; Stormwater Inspection Log Builder, 100% Local" />
+<meta property="og:description" content="Build a construction SWPPP draft (BMP library, spill prevention, training, corrective actions) and EPA CGP-style inspection reports with photos and vector PDF export. Nothing is uploaded." />
+<meta property="og:url" content="https://runlocaltools.com/StormOrbit/" />
+<meta property="og:image" content="https://runlocaltools.com/StormOrbit/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="StormOrbit — DRAFT SWPPP &amp; stormwater inspection log builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="StormOrbit — SWPPP &amp; Stormwater Inspection Builder" />
+<meta name="twitter:description" content="Draft a SWPPP, select BMPs, log weekly inspections with photos and export vector PDFs — in your browser, no upload." />
+<meta name="twitter:image" content="https://runlocaltools.com/StormOrbit/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://runlocaltools.com/StormOrbit/#website",
+      "name": "StormOrbit",
+      "url": "https://runlocaltools.com/StormOrbit/",
+      "description": "Free in-browser DRAFT SWPPP and construction stormwater inspection log builder — nothing is uploaded."
+    },
+    {
+      "@type": "WebApplication",
+      "name": "StormOrbit — DRAFT SWPPP & Construction Stormwater Inspection Log Builder",
+      "url": "https://runlocaltools.com/StormOrbit/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Modern browser with JavaScript (Chrome, Edge, Firefox, Safari)",
+      "offers": [
+        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
+        { "@type": "Offer", "name": "StormOrbit Pro — Lifetime License (planned, not on sale yet)", "price": "29", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder" }
+      ],
+      "featureList": [
+        "DRAFT SWPPP builder: project and permit information, site description, receiving waters",
+        "BMP library checklist (silt fence, inlet protection, stabilized entrance, sediment basin, concrete washout and more) with location, quantity and inspection criteria",
+        "Spill prevention and response, training and delegation, corrective action log",
+        "EPA CGP-style inspection report: rainfall, weather, inspector, Pass/Fail/N/A per BMP, corrective actions",
+        "Site photo log with automatic browser-side resize and captions",
+        "Letter-size vector PDF export with pdf-lib (no watermark), JSON backup and restore, localStorage autosave, offline PWA",
+        "Pro ($29 one-time, planned): unlimited sites, annual inspection ZIP, custom logo and signature block, state templates",
+        "100% browser-local processing: no upload, no account, no server storage"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://runlocaltools.com/StormOrbit/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is StormOrbit legal, engineering or permit-certification advice?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. StormOrbit produces a draft SWPPP and draft inspection records only. It is not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify every requirement against your applicable federal EPA CGP or state NPDES general permit." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my project and photo data stored?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only in this browser. The app is 100% client-side: no upload, no account, no server. Data is autosaved to localStorage and can be exported to a JSON file you keep." }
+        },
+        {
+          "@type": "Question",
+          "name": "How often must a construction site be inspected under the EPA 2022 CGP?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Under the EPA 2022 Construction General Permit you must inspect at least once every 7 calendar days, or once every 14 calendar days and within 24 hours of a storm event producing 0.25 inches or more of rain in a 24-hour period (Part 4.2). Some impaired waters require weekly plus post-storm inspections (Part 4.3). Verify your permit." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does StormOrbit work offline?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. After the first load, a service worker caches the page and its local files so you can reopen it without a connection on the same device. All processing stays in the browser." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a watermark on exported PDFs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Free PDF exports are full vector PDFs with no watermark, and you can re-export as many times as you need. The heading says DRAFT because the document is a draft for a qualified person to verify." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is StormOrbit Pro on sale now?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Pro ($29 one-time) is planned — not on sale yet. There is no payment link. Planned Pro features include unlimited sites, annual inspection ZIP export, a custom company logo and signature block, and state-specific templates." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 12 C34 34 22 46 22 62 a28 28 0 0 0 56 0 C78 46 66 34 50 12Z" fill="none" stroke="#041420" stroke-width="9" stroke-linejoin="round"/><path d="M38 62 a12 12 0 0 0 10 12" fill="none" stroke="#041420" stroke-width="7" stroke-linecap="round"/></svg>
+      </span>
+      Storm<em>Orbit</em>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://runlocaltools.com/">RunLocalTools</a>
+      <a class="nav-cta" href="#tool">Open the builder</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="container hero" id="tool">
+    <span class="eyebrow"><span class="dot"></span>100% browser-local · no upload · no account</span>
+    <h1>Draft a construction <span class="grad">SWPPP</span> and weekly stormwater inspections — in your browser.</h1>
+    <p class="lead">Fill in project details, pick BMPs from a 20-control library, and log EPA CGP-style inspections with rainfall, Pass/Fail/N/A results, corrective actions and captioned site photos. Export clean vector PDFs with pdf-lib. Nothing leaves your tab.</p>
+    <div class="trust-row">
+      <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l6 2.5V10c0 3.8-2.6 6.9-6 8-3.4-1.1-6-4.2-6-8V4.5L10 2z"/></svg>Zero upload</span>
+      <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l6 2.5V10c0 3.8-2.6 6.9-6 8-3.4-1.1-6-4.2-6-8V4.5L10 2z"/></svg>BMP library · 20 controls</span>
+      <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l6 2.5V10c0 3.8-2.6 6.9-6 8-3.4-1.1-6-4.2-6-8V4.5L10 2z"/></svg>Photo log · auto-resized</span>
+      <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l6 2.5V10c0 3.8-2.6 6.9-6 8-3.4-1.1-6-4.2-6-8V4.5L10 2z"/></svg>Vector PDF · no watermark</span>
+      <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l6 2.5V10c0 3.8-2.6 6.9-6 8-3.4-1.1-6-4.2-6-8V4.5L10 2z"/></svg>JSON backup · autosave · offline</span>
+    </div>
+    <div class="disclaimer-bar" role="note">
+      <span class="ic" aria-hidden="true">⚠️</span>
+      <span><strong>Disclaimer:</strong> DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.</span>
+    </div>
+  </section>
+
+  <section class="container tool-shell">
+    <div class="tool-top">
+      <div class="tab-row" role="tablist" aria-label="StormOrbit sections">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="swppp">1 · SWPPP Draft</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inspect">2 · Inspection Log</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="pro">3 · Pro (planned)</button>
+      </div>
+      <div class="tool-actions">
+        <span class="autosave-state" id="autosaveState">Autosave: on</span>
+        <button class="btn-secondary btn-sm" type="button" id="btnSaveJson">Save JSON</button>
+        <button class="btn-secondary btn-sm" type="button" id="btnLoadJson">Load JSON</button>
+        <input type="file" id="fileLoadJson" accept="application/json,.json" hidden />
+        <button class="btn-primary btn-sm" type="button" id="btnSwpppPdf">Export SWPPP PDF</button>
+      </div>
+    </div>
+
+    <!-- ================= PANEL 1: SWPPP ================= -->
+    <div class="tab-panel" id="panel-swppp" role="tabpanel">
+
+      <section class="card" id="sec-site">
+        <div class="card-head">
+          <div>
+            <h2>1 · Site &amp; permit information</h2>
+            <p class="card-sub">Stored only in this browser. Required fields are marked <span class="req">*</span> for the draft PDF.</p>
+          </div>
+          <div class="tool-actions">
+            <button class="btn-secondary btn-sm" type="button" id="btnLoadSample">Load sample site</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <label class="field"><span>Project name <span class="req">*</span></span><input type="text" id="site-project" placeholder="e.g., Elm Creek Business Park" autocomplete="off" /></label>
+          <label class="field"><span>Project type</span>
+            <select id="site-type">
+              <option value="">— select —</option>
+              <option>Residential subdivision</option>
+              <option>Commercial / retail</option>
+              <option>Industrial / warehouse</option>
+              <option>Road / highway</option>
+              <option>Utility / pipeline</option>
+              <option>Renewable energy</option>
+              <option>Institutional / school</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="field"><span>Permit type <span class="req">*</span></span>
+            <select id="permit-type">
+              <option value="epa2022">Federal EPA 2022 CGP</option>
+              <option value="ca2022">California 2022 CGP (WQ 2022-0057-DWQ)</option>
+              <option value="tx">Texas TPDES TXR150000</option>
+              <option value="fl">Florida NPDES Generic Permit</option>
+              <option value="other">Other state NPDES permit</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <label class="field"><span>Site address <span class="req">*</span></span><input type="text" id="site-address" placeholder="Street address" autocomplete="off" /></label>
+          <label class="field"><span>City</span><input type="text" id="site-city" autocomplete="off" /></label>
+        </div>
+        <div class="grid-4" style="margin-top:12px">
+          <label class="field"><span>State</span><input type="text" id="site-state" placeholder="TX" autocomplete="off" /></label>
+          <label class="field"><span>ZIP</span><input type="text" id="site-zip" autocomplete="off" /></label>
+          <label class="field"><span>County</span><input type="text" id="site-county" autocomplete="off" /></label>
+          <label class="field"><span>Total site area (acres)</span><input type="number" id="site-area" step="0.01" min="0" placeholder="12.5" /></label>
+        </div>
+        <div class="grid-4" style="margin-top:12px">
+          <label class="field"><span>Disturbed area (acres) <span class="req">*</span></span><input type="number" id="site-disturbed" step="0.01" min="0" placeholder="8.0" /></label>
+          <label class="field"><span>Latitude</span><input type="text" id="site-lat" placeholder="32.7767" autocomplete="off" /></label>
+          <label class="field"><span>Longitude</span><input type="text" id="site-lng" placeholder="-96.7970" autocomplete="off" /></label>
+          <label class="field"><span>Construction start</span><input type="date" id="site-start" /></label>
+        </div>
+        <div class="grid-3" style="margin-top:12px">
+          <label class="field"><span>Estimated completion</span><input type="date" id="site-end" /></label>
+          <label class="field"><span>Watershed</span><input type="text" id="site-watershed" placeholder="e.g., Trinity River basin" autocomplete="off" /></label>
+          <label class="field"><span>Receiving water(s)</span><input type="text" id="site-receiving" placeholder="e.g., unnamed tributary to Elm Creek" autocomplete="off" /></label>
+        </div>
+
+        <h3>Operator (owner / permittee)</h3>
+        <div class="grid-2">
+          <label class="field"><span>Operator / owner name <span class="req">*</span></span><input type="text" id="op-name" autocomplete="off" /></label>
+          <label class="field"><span>Contact person</span><input type="text" id="op-contact" autocomplete="off" /></label>
+        </div>
+        <div class="grid-3" style="margin-top:12px">
+          <label class="field"><span>Phone</span><input type="tel" id="op-phone" autocomplete="off" /></label>
+          <label class="field"><span>Email</span><input type="email" id="op-email" autocomplete="off" /></label>
+          <label class="field"><span>Mailing address</span><input type="text" id="op-address" autocomplete="off" /></label>
+        </div>
+
+        <h3>General contractor / site superintendent</h3>
+        <div class="grid-2">
+          <label class="field"><span>Company / name</span><input type="text" id="co-name" autocomplete="off" /></label>
+          <label class="field"><span>Contact person</span><input type="text" id="co-contact" autocomplete="off" /></label>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <label class="field"><span>Phone</span><input type="tel" id="co-phone" autocomplete="off" /></label>
+          <label class="field"><span>On-site contact / email</span><input type="text" id="co-contact2" autocomplete="off" /></label>
+        </div>
+
+        <h3>Permit tracking &amp; preparer</h3>
+        <div class="grid-4">
+          <label class="field"><span>NOI / permit tracking No.</span><input type="text" id="permit-number" placeholder="e.g., TXR150000 / NOI #" autocomplete="off" /></label>
+          <label class="field"><span>NOI submitted date</span><input type="date" id="noi-date" /></label>
+          <label class="field"><span>SWPPP date</span><input type="date" id="swppp-date" /></label>
+          <label class="field"><span>SWPPP revision / version</span><input type="text" id="swppp-version" placeholder="Rev. 0" autocomplete="off" /></label>
+        </div>
+        <div class="grid-3" style="margin-top:12px">
+          <label class="field"><span>SWPPP preparer name</span><input type="text" id="preparer-name" autocomplete="off" /></label>
+          <label class="field"><span>Preparer title</span><input type="text" id="preparer-title" placeholder="e.g., Environmental Coordinator" autocomplete="off" /></label>
+          <label class="field"><span>Qualifications / certification</span><input type="text" id="preparer-qual" placeholder="e.g., QSD No. ... (CA) / qualified person" autocomplete="off" /></label>
+        </div>
+        <div class="grid-3" style="margin-top:12px">
+          <label class="field"><span>Average annual rainfall (in/yr)</span><input type="number" id="rain-annual" step="0.1" min="0" placeholder="36.0" /></label>
+          <label class="field"><span>Wet / rainy season</span><input type="text" id="rain-season" placeholder="e.g., May–September" autocomplete="off" /></label>
+          <label class="field"><span>Expected temperature range</span><input type="text" id="rain-temp" placeholder="e.g., 40–95 °F" autocomplete="off" /></label>
+        </div>
+
+        <div class="note-box" id="eligibilityNote" style="margin-top:14px"></div>
+        <div class="note-box" id="permitCard" style="margin-top:10px"></div>
+      </section>
+
+      <section class="card" id="sec-bmp">
+        <div class="card-head">
+          <div>
+            <h2>2 · BMP library checklist</h2>
+            <p class="card-sub">Check the controls you will install, then record the location, quantity and inspection criteria the plan will carry.</p>
+          </div>
+          <div class="tool-actions">
+            <button class="btn-secondary btn-sm" type="button" id="btnBmpStarter">Select common starter set</button>
+            <button class="btn-ghost btn-sm" type="button" id="btnBmpClear">Clear all</button>
+          </div>
+        </div>
+        <div class="progress-wrap" style="margin-bottom:6px">
+          <span class="small muted" id="bmpProgress">BMPs selected: 0 of 20</span>
+          <span class="progress-track"><span class="progress-fill" id="bmpProgressBar"></span></span>
+        </div>
+        <div id="bmpList"></div>
+      </section>
+
+      <section class="card" id="sec-spill">
+        <div class="card-head">
+          <div>
+            <h2>3 · Spill prevention &amp; response</h2>
+            <p class="card-sub">Materials stored on site, containment and the response procedure for a release.</p>
+          </div>
+          <button class="btn-secondary btn-sm" type="button" id="btnAddHazmat">+ Add material</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="hazmatTable">
+            <thead><tr><th>Material</th><th>Storage location</th><th>Container / quantity</th><th>Secondary containment</th><th class="ico"></th></tr></thead>
+            <tbody id="hazmatBody"></tbody>
+          </table>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <label class="field"><span>Spill kit location(s)</span><input type="text" id="spill-kit" placeholder="e.g., site trailer &amp; near fuel trailer" autocomplete="off" /></label>
+          <label class="field"><span>Emergency contact (site / 24-hour)</span><input type="text" id="spill-emergency" placeholder="e.g., 911; Site Superintendent (555) 010-0100" autocomplete="off" /></label>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <label class="field"><span>Reporting agency / state spill hotline</span><input type="text" id="spill-agency" placeholder="e.g., State spills hotline; National Response Center 1-800-424-8802" autocomplete="off" /></label>
+          <label class="field"><span>Notes (reporting trigger, kit inventory check)</span><input type="text" id="spill-notes" placeholder="e.g., report any release that may reach waters of the U.S." autocomplete="off" /></label>
+        </div>
+        <label class="field" style="margin-top:12px"><span>Spill response procedures (draft)</span>
+          <textarea id="spill-procedures" rows="5"></textarea>
+        </label>
+      </section>
+
+      <section class="card" id="sec-training">
+        <div class="card-head">
+          <div>
+            <h2>4 · Training &amp; delegation</h2>
+            <p class="card-sub">Who is responsible for what, and when they were trained.</p>
+          </div>
+          <button class="btn-secondary btn-sm" type="button" id="btnAddTraining">+ Add person</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="trainingTable">
+            <thead><tr><th>Name</th><th>Role / title</th><th>Responsibility</th><th>Training date</th><th class="ico"></th></tr></thead>
+            <tbody id="trainingBody"></tbody>
+          </table>
+        </div>
+        <label class="field" style="margin-top:12px"><span>Delegation statement (draft)</span>
+          <textarea id="delegation-text" rows="4"></textarea>
+        </label>
+      </section>
+
+      <section class="card" id="sec-corrective">
+        <div class="card-head">
+          <div>
+            <h2>5 · Corrective action log</h2>
+            <p class="card-sub">Deficiencies found at inspections and their follow-up. The due date defaults to 7 calendar days after identification; adjust to your permit.</p>
+          </div>
+          <button class="btn-secondary btn-sm" type="button" id="btnAddCorrective">+ Add corrective action</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="correctiveTable">
+            <thead><tr><th>Date identified</th><th>Issue / deficiency</th><th>BMP / location</th><th>Corrective action</th><th>Responsible</th><th>Due date</th><th>Completed</th><th>Status</th><th class="ico"></th></tr></thead>
+            <tbody id="correctiveBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="sec-complete">
+        <h2>Draft completeness</h2>
+        <div class="progress-wrap" style="margin:8px 0 10px">
+          <span class="small muted" id="swpppProgress">0 of 0 fields</span>
+          <span class="progress-track"><span class="progress-fill" id="swpppProgressBar"></span></span>
+        </div>
+        <div id="swpppWarnings"></div>
+      </section>
+    </div>
+
+    <!-- ================= PANEL 2: INSPECTIONS ================= -->
+    <div class="tab-panel" id="panel-inspect" role="tabpanel" hidden>
+      <div class="insp-layout">
+        <div class="card" id="inspectHistoryCard">
+          <div class="card-head">
+            <div>
+              <h2>Inspection history</h2>
+              <p class="card-sub">Every log stays in this browser.</p>
+            </div>
+            <button class="btn-primary btn-sm" type="button" id="btnNewInspection">+ New inspection</button>
+          </div>
+          <div class="note-box" id="nextDueNote" style="margin-bottom:10px"></div>
+          <div class="history-list" id="inspectHistory"></div>
+        </div>
+
+        <div class="card" id="inspectFormCard">
+          <div class="card-head">
+            <div>
+              <h2 id="inspTitle">Inspection report</h2>
+              <p class="card-sub">EPA CGP-style construction site stormwater inspection record. <span id="inspSavedNote"></span></p>
+            </div>
+            <div class="tool-actions">
+              <button class="btn-secondary btn-sm" type="button" id="btnDeleteInspection">Delete inspection</button>
+              <button class="btn-primary btn-sm" type="button" id="btnInspectPdf">Export inspection PDF</button>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <label class="field"><span>Inspection date <span class="req">*</span></span><input type="date" id="insp-date" /></label>
+            <label class="field"><span>Time</span><input type="time" id="insp-time" /></label>
+            <label class="field"><span>Inspection type <span class="req">*</span></span><select id="insp-type"></select></label>
+            <label class="field"><span>Weather at inspection</span><select id="insp-weather"></select></label>
+          </div>
+          <div class="grid-4" style="margin-top:12px">
+            <label class="field"><span>Inspector name <span class="req">*</span></span><input type="text" id="insp-name" autocomplete="off" /></label>
+            <label class="field"><span>Inspector title</span><input type="text" id="insp-title" placeholder="e.g., QSP / Site Superintendent" autocomplete="off" /></label>
+            <label class="field"><span>Qualifications / certification</span><input type="text" id="insp-qual" autocomplete="off" /></label>
+            <label class="field"><span>Rainfall since last inspection (in)</span><input type="number" id="insp-rain" step="0.01" min="0" placeholder="0.00" /></label>
+          </div>
+          <div class="grid-4" style="margin-top:12px">
+            <label class="field"><span>Rainfall in last 24 h (in)</span><input type="number" id="insp-rain24" step="0.01" min="0" placeholder="0.00" /></label>
+            <label class="field"><span>Total rainfall to date (in)</span><input type="number" id="insp-rain-total" step="0.01" min="0" placeholder="0.00" /></label>
+            <label class="field"><span>Area exposed / disturbed (acres)</span><input type="number" id="insp-area" step="0.01" min="0" /></label>
+            <label class="field"><span>Discharge observed?</span>
+              <select id="insp-discharge">
+                <option value="">— select —</option>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid-2" style="margin-top:12px">
+            <label class="field"><span>Stage of construction / work since last inspection</span><input type="text" id="insp-stage" placeholder="e.g., mass grading, storm sewer installation" autocomplete="off" /></label>
+            <label class="field"><span>Discharge observation / visual quality</span><input type="text" id="insp-discharge-notes" placeholder="e.g., clear; no sheen; flows to inlet protection" autocomplete="off" /></label>
+          </div>
+
+          <h3>BMP checklist — from the SWPPP BMP selection</h3>
+          <p class="card-sub" id="inspBmpHint"></p>
+          <div id="inspBmpList"></div>
+
+          <h3>General site conditions</h3>
+          <div id="inspGeneralList"></div>
+
+          <h3>Corrective actions identified in this inspection</h3>
+          <div class="table-wrap">
+            <table class="data-table" id="inspActionsTable">
+              <thead><tr><th>Issue / deficiency</th><th>Corrective action</th><th>Responsible</th><th>Due date</th><th>Completed</th><th>Status</th><th class="ico"></th></tr></thead>
+              <tbody id="inspActionsBody"></tbody>
+            </table>
+          </div>
+          <div class="tool-actions" style="margin-top:10px">
+            <button class="btn-secondary btn-sm" type="button" id="btnAddInspAction">+ Add corrective action</button>
+            <button class="btn-secondary btn-sm" type="button" id="btnPushActions">Add these actions to the SWPPP corrective log</button>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px">
+            <label class="field"><span>Compliance statement</span>
+              <select id="insp-compliance">
+                <option value="No incidents of non-compliance observed">No incidents of non-compliance observed</option>
+                <option value="Incidents of non-compliance observed — see notes">Incidents of non-compliance observed — see notes</option>
+              </select>
+            </label>
+            <label class="field"><span>Overall summary / notes</span><input type="text" id="insp-notes" placeholder="e.g., perimeter controls intact; inlet sock cleaned" autocomplete="off" /></label>
+          </div>
+
+          <h3>Site photographs</h3>
+          <p class="card-sub">Photos are resized in this browser (max 1200 px, JPEG) and never uploaded. Add a caption for each.</p>
+          <div class="tool-actions">
+            <input type="file" id="photoInput" accept="image/*" multiple />
+            <span class="small muted" id="photoCount">0 photos</span>
+          </div>
+          <div class="photo-list" id="photoList"></div>
+
+          <div class="note-box" id="inspSummary" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PANEL 3: PRO ================= -->
+    <div class="tab-panel" id="panel-pro" role="tabpanel" hidden>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>StormOrbit Pro <span class="price-tag">$29 <small>one-time · lifetime</small></span></h2>
+            <p class="card-sub">Planned tier. The free builder stays free; core drafting and PDF export are not limited.</p>
+          </div>
+          <span class="badge planned">Planned — not on sale yet</span>
+        </div>
+        <div class="pro-grid">
+          <div class="pro-feature"><strong>Unlimited sites &amp; inspections</strong><span>Switch between multiple projects in one place (free: one site profile in this browser).</span></div>
+          <div class="pro-feature"><strong>Annual inspection ZIP</strong><span>Export every inspection PDF for a site as one ZIP for the permit file.</span></div>
+          <div class="pro-feature"><strong>Custom logo &amp; signature block</strong><span>Put your company logo, letterhead and a signature block on the SWPPP and inspection PDFs.</span></div>
+          <div class="pro-feature"><strong>State-specific templates</strong><span>California QSD/QSP packet, Texas SWP3, Florida and other state permit templates.</span></div>
+          <div class="pro-feature"><strong>Priority support &amp; feature requests</strong><span>Tell us what your permit requires.</span></div>
+          <div class="pro-feature"><strong>One-time price — no subscription</strong><span>Planned at $29. There is no payment link yet: Pro is not on sale.</span></div>
+        </div>
+        <div class="note-box warn" style="margin-top:14px">Pro is <strong>planned — not on sale yet</strong>. No checkout link is provided and no license is required to use everything in the free builder.</div>
+      </section>
+
+      <section class="card">
+        <h2>Your data</h2>
+        <p class="card-sub">Everything is stored in this browser's localStorage and in JSON files you choose to save.</p>
+        <div class="tool-actions" style="margin-bottom:12px">
+          <label class="check-inline"><input type="checkbox" id="autosaveToggle" checked /> Autosave to this browser (localStorage)</label>
+        </div>
+        <div class="tool-actions">
+          <button class="btn-secondary btn-sm" type="button" id="btnSaveJson2">Save JSON backup</button>
+          <button class="btn-secondary btn-sm" type="button" id="btnLoadJson2">Load JSON backup</button>
+          <button class="btn-danger btn-sm" type="button" id="btnClearAll">Clear all data</button>
+        </div>
+        <div class="note-box" style="margin-top:12px">
+          <strong>Offline &amp; installable:</strong> after this page loads once, a service worker caches the HTML, CSS, JavaScript and pdf-lib so StormOrbit reopens without a connection on this device (manifest: <code>manifest.webmanifest</code>). <strong>Zero upload:</strong> open DevTools → Network and reload — every request is to this site only.
+        </div>
+        <div class="note-box warn" style="margin-top:10px">
+          <strong>Reminder:</strong> DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="container" id="how" style="padding-bottom:34px">
+    <div class="card">
+      <h2>How StormOrbit fits your permit workflow</h2>
+      <div class="grid-3" style="margin-top:12px">
+        <div>
+          <h3>1 · Draft the SWPPP</h3>
+          <p class="small muted">Record site and operator details, the permit type, receiving waters and disturbed acreage. The permit card shows the inspection interval and corrective-action deadline for the permit you selected.</p>
+        </div>
+        <div>
+          <h3>2 · Select BMPs</h3>
+          <p class="small muted">Choose from 20 erosion, sediment and pollution-prevention controls — silt fence, inlet protection, stabilized entrance, sediment basin, concrete washout and more — each with location, quantity and inspection criteria.</p>
+        </div>
+        <div>
+          <h3>3 · Log inspections</h3>
+          <p class="small muted">Record date, rainfall, weather, inspector and Pass/Fail/N/A for every BMP, add corrective actions with due dates, attach captioned photos and export vector PDFs.</p>
+        </div>
+      </div>
+      <div class="disclaimer-inline">DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="disclaimer-full">DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.</div>
+    <p class="footer-note">StormOrbit is a free, browser-local drafting tool. <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/2chil/StormOrbit">Source on GitHub</a></p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+    <a href="https://runlocaltools.com/PayAppOrbit/">PayAppOrbit</a>
+    <a href="https://runlocaltools.com/SDSOrbit/">SDSOrbit</a>
+    <a href="https://runlocaltools.com/SuperbillOrbit/">SuperbillOrbit</a>
+    <a href="https://runlocaltools.com/LeaseOrbit/">LeaseOrbit</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/library.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

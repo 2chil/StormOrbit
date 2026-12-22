@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About StormOrbit — local SWPPP &amp; stormwater inspection drafts</title>
+<meta name="description" content="About StormOrbit: a free browser-local DRAFT SWPPP and EPA CGP-style construction stormwater inspection log builder. Not engineering or legal advice." />
+<link rel="canonical" href="https://runlocaltools.com/StormOrbit/about.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#060a11" />
+<meta property="og:site_name" content="StormOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About StormOrbit" />
+<meta property="og:description" content="Why StormOrbit exists, what it does and does not do, and where its permit reference data comes from." />
+<meta property="og:url" content="https://runlocaltools.com/StormOrbit/about.html" />
+<meta property="og:image" content="https://runlocaltools.com/StormOrbit/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="StormOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 12 C34 34 22 46 22 62 a28 28 0 0 0 56 0 C78 46 66 34 50 12Z" fill="none" stroke="#041420" stroke-width="9" stroke-linejoin="round"/><path d="M38 62 a12 12 0 0 0 10 12" fill="none" stroke="#041420" stroke-width="7" stroke-linecap="round"/></svg></span>
+      Storm<em>Orbit</em>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#tool">Tool</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://runlocaltools.com/">RunLocalTools</a>
+      <a href="index.html#tool" class="nav-cta">Open the builder</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main">
+  <div class="container-narrow">
+    <p><a href="index.html">← Back to StormOrbit</a></p>
+    <h1>About StormOrbit</h1>
+    <p class="muted">Last updated: 23 December 2026</p>
+
+    <div class="disclaimer-inline"><strong>Disclaimer:</strong> DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.</div>
+
+    <div class="page-card" style="margin-top:16px">
+      <h2>What StormOrbit does</h2>
+      <p>StormOrbit is a free, browser-local drafting tool for construction stormwater paperwork. It helps you assemble:</p>
+      <ul>
+        <li><strong>A DRAFT SWPPP</strong> — project and permit information, site description and receiving waters, an eligibility check, a BMP library checklist (silt fence, inlet protection, stabilized entrance, sediment basin, concrete washout and 15 more controls), spill prevention and response, training and delegation, a corrective action log, the inspection/recordkeeping schedule for the selected permit, and a signature block.</li>
+        <li><strong>An EPA CGP-style inspection report</strong> — date, time, rainfall, weather, inspector, Pass/Fail/N/A for each selected BMP and general site condition, corrective actions with due dates, captioned site photos (resized in your browser), and a certification/signature block.</li>
+        <li><strong>Vector PDFs</strong> (Letter size, built with pdf-lib) with no watermark and unlimited re-export, plus JSON backup and restore and localStorage autosave.</li>
+      </ul>
+
+      <h2>What StormOrbit does not do</h2>
+      <ul>
+        <li>It does <strong>not</strong> provide engineering, legal or regulatory advice, and it does <strong>not</strong> certify or approve a SWPPP, NOI, inspection or NOT.</li>
+        <li>It does <strong>not</strong> submit anything to EPA, a state agency, a state eNOI/eServices system or an MS4.</li>
+        <li>It does <strong>not</strong> reproduce any agency form. The layout is an original draft template "aligned with" the EPA 2022 Construction General Permit inspection-record expectations (Part 4.7) and common state permit practice. It is not an official EPA or state form.</li>
+        <li>It does <strong>not</strong> upload, transmit or store your data on any server — all processing happens in your browser tab.</li>
+      </ul>
+
+      <h2>Permit reference data</h2>
+      <p>The permit card and SWPPP Section 3/8 summarize, in plain language, four common construction stormwater permits and a generic state option. Each summary cites the permit and paragraph, and every summary carries a plain-language "verify" note. Last verified date: <strong>23 December 2026</strong>.</p>
+      <ul>
+        <li>Federal EPA 2022 Construction General Permit (CGP) — Parts 1.1, 4.2–4.3, 5.2, 7.</li>
+        <li>California 2022 Construction Stormwater General Permit (Order WQ 2022-0057-DWQ) — Attachment D/E §III.C.</li>
+        <li>Texas TPDES Construction General Permit TXR150000 (TCEQ) — Part III.F.6, III.F.8.</li>
+        <li>Florida NPDES Construction Generic Permit (FDEP) — Parts 1, 6, 7.</li>
+        <li>Other state NPDES construction general permit — enter your own permit's intervals and triggers.</li>
+      </ul>
+      <p>Permit texts change. Always read the permit that covers your site and confirm the inspection frequency, rainfall trigger, corrective-action deadline, personnel requirements (for example QSD/QSP in California) and recordkeeping rules before you rely on a summary.</p>
+
+      <h2>Why browser-local?</h2>
+      <p>A SWPPP and its inspection logs carry the site's layout, operator and personnel contacts, BMP locations, corrective actions and dated photographs — records that stay on site or in a permit file for years. Keeping them in your own browser means nothing is uploaded to an unknown server, the tool works in the field without a connection, and you can verify it: open DevTools → Network, reload, and the only requests are to this site's own files.</p>
+
+      <h2>Technology &amp; licenses</h2>
+      <ul>
+        <li><a href="https://pdf-lib.js.org/" rel="noopener">pdf-lib</a> 1.17.1 (MIT) for vector PDF creation, served from this site (no CDN).</li>
+        <li>No analytics, no cookies, no advertising scripts, no external fonts.</li>
+        <li>Offline: a small service worker (<code>sw.js</code>) caches this page's own files after the first load; the web app manifest is <code>manifest.webmanifest</code>.</li>
+      </ul>
+
+      <h2>Related pages</h2>
+      <ul>
+        <li><a href="faq.html">FAQ — StormOrbit and stormwater permits</a></li>
+        <li><a href="privacy.html">Privacy — what stays in your browser</a></li>
+        <li><a href="index.html#tool">Open the StormOrbit builder</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="disclaimer-full">DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.</div>
+    <p class="footer-note">StormOrbit is a free, browser-local drafting tool. <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/2chil/StormOrbit">Source on GitHub</a></p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+    <a href="https://runlocaltools.com/PayAppOrbit/">PayAppOrbit</a>
+    <a href="https://runlocaltools.com/SDSOrbit/">SDSOrbit</a>
+    <a href="https://runlocaltools.com/SuperbillOrbit/">SuperbillOrbit</a>
+    <a href="https://runlocaltools.com/LeaseOrbit/">LeaseOrbit</a>
+  </div>
+</footer>
+</body>
+</html>

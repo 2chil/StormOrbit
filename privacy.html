@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy — StormOrbit stays in your browser</title>
+<meta name="description" content="StormOrbit privacy: your SWPPP, inspection logs and photos never leave your browser. No upload, no account, no cookies, no analytics." />
+<link rel="canonical" href="https://runlocaltools.com/StormOrbit/privacy.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#060a11" />
+<meta property="og:site_name" content="StormOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Privacy — StormOrbit" />
+<meta property="og:description" content="Your SWPPP, inspections and photos stay in your browser. No upload, no account, no cookies, no analytics." />
+<meta property="og:url" content="https://runlocaltools.com/StormOrbit/privacy.html" />
+<meta property="og:image" content="https://runlocaltools.com/StormOrbit/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="StormOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 12 C34 34 22 46 22 62 a28 28 0 0 0 56 0 C78 46 66 34 50 12Z" fill="none" stroke="#041420" stroke-width="9" stroke-linejoin="round"/><path d="M38 62 a12 12 0 0 0 10 12" fill="none" stroke="#041420" stroke-width="7" stroke-linecap="round"/></svg></span>
+      Storm<em>Orbit</em>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#tool">Tool</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://runlocaltools.com/">RunLocalTools</a>
+      <a href="index.html#tool" class="nav-cta">Open the builder</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main">
+  <div class="container-narrow">
+    <p><a href="index.html">← Back to StormOrbit</a></p>
+    <h1>Privacy &amp; data handling</h1>
+    <p class="muted">Last updated: 23 December 2026</p>
+
+    <div class="disclaimer-inline"><strong>Disclaimer:</strong> DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.</div>
+
+    <div class="page-card" style="margin-top:16px">
+      <h2>What we collect: nothing</h2>
+      <p>StormOrbit is a static, client-side web page. It has <strong>no server, no account system, no analytics, no cookies and no advertising scripts</strong>. There is no database that can receive your information because there is no backend.</p>
+
+      <h2>What stays in your browser</h2>
+      <ul>
+        <li><strong>Draft data</strong> (site details, permit information, BMP selections, spill prevention, training, corrective actions and inspection records) is stored in your browser's <code>localStorage</code> under the key <code>stormorbit_data_v1</code> so autosave can restore it.</li>
+        <li><strong>Photos</strong> you attach are read with the browser's FileReader, resized on an in-browser canvas (max 1200 px, JPEG) and stored in the same local draft — they are never uploaded.</li>
+        <li><strong>Offline cache</strong>: a service worker (<code>sw.js</code>) caches this site's own files (HTML, CSS, JavaScript, pdf-lib, icons) in your browser's Cache Storage so the tool reopens without a connection.</li>
+      </ul>
+
+      <h2>What is transmitted</h2>
+      <p>Only the normal request for this site's own files when you load the page: <code>index.html</code>, <code>assets/style.css</code>, <code>assets/library.js</code>, <code>assets/app.js</code>, <code>assets/vendor/pdf-lib.min.js</code> and the icons/manifest. Every request is a GET to the same origin (runlocaltools.com). There are no calls to fonts, CDNs, analytics, ads or any other third party. You can verify: open DevTools → Network, reload, and check the host column.</p>
+
+      <h2>Your exports</h2>
+      <p>PDFs and JSON backups are generated entirely in your browser and saved through your browser's normal download mechanism. They go to your device (usually the Downloads folder) and nowhere else. Treat exported files as confidential site records.</p>
+
+      <h2>Deleting your data</h2>
+      <p>Use <strong>Clear all data</strong> on the Pro tab to erase the local draft from this browser, or clear site data in your browser settings. Exported JSON and PDF files remain on your device until you delete them.</p>
+
+      <h2>Children &amp; sensitive data</h2>
+      <p>StormOrbit is a business drafting tool, not directed at children. Do not enter personal data beyond what your stormwater records require.</p>
+
+      <h2>Contact</h2>
+      <p>The source code is published at <a href="https://github.com/2chil/StormOrbit" rel="noopener">github.com/2chil/StormOrbit</a>. Questions or corrections can be filed there.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="disclaimer-full">DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.</div>
+    <p class="footer-note">StormOrbit is a free, browser-local drafting tool. <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/2chil/StormOrbit">Source on GitHub</a></p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+    <a href="https://runlocaltools.com/PayAppOrbit/">PayAppOrbit</a>
+    <a href="https://runlocaltools.com/SDSOrbit/">SDSOrbit</a>
+    <a href="https://runlocaltools.com/SuperbillOrbit/">SuperbillOrbit</a>
+    <a href="https://runlocaltools.com/LeaseOrbit/">LeaseOrbit</a>
+  </div>
+</footer>
+</body>
+</html>
