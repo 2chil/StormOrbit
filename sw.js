@@ -1,5 +1,5 @@
 /* StormOrbit offline cache — same-origin assets only. No network requests to any third party. */
-const CACHE = "stormorbit-v1";
+const CACHE = "stormorbit-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,6 +9,7 @@ const ASSETS = [
   "./404.html",
   "./assets/style.css",
   "./assets/library.js",
+  "./assets/pro.js",
   "./assets/app.js",
   "./assets/vendor/pdf-lib.min.js",
   "./assets/favicon.svg",

@@ -232,8 +232,8 @@ async def main():
         elig = norm(await page.inner_text("#eligibilityNote"))
         check("eligibility prompt before disturbed area", "Coverage check" in elig and "1 acre" in elig)
 
-        check("Pro tab explains planned $29 (not on sale)", "Planned — not on sale yet" in (await page.inner_text("#panel-pro")) and "$29" in (await page.inner_text("#panel-pro")))
-        check("no payment link anywhere (no gumroad)", "gumroad" not in (await page.content()).lower())
+        check("Pro tab live: Gumroad $19 + Activate license + modal", "$19" in (await page.inner_text("#panel-pro")) and (await page.get_attribute("#proBuyBtn", "href")) == "https://2chil.gumroad.com/l/stormorbit-pro" and "Already bought? Activate license" in (await page.inner_text("#panel-pro")) and await page.locator("#proModal").count() == 1)
+        check("pro.js loaded in page", await page.evaluate("!!window.StormPro"))
 
         # ---------- permit switching ----------
         await page.select_option("#permit-type", "ca2022")

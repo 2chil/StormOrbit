@@ -9,7 +9,7 @@ A free, 100% browser-local drafting tool for construction stormwater paperwork:
 - **Exports**: Letter-size vector PDFs via pdf-lib (no watermark, unlimited re-export), JSON backup/restore, localStorage autosave.
 - **Offline**: web app manifest + service worker (`sw.js`).
 - **Privacy**: no upload, no account, no analytics, no cookies, no external requests.
-- **Pro ($29, planned — not on sale yet)**: unlimited sites, annual inspection ZIP, custom logo & signature block, state-specific templates.
+- **Pro ($19 one-time, lifetime license)**: unlimited saved sites in a local site library (free: 1), annual inspection ZIP (one PDF per saved inspection), custom company logo and signature block on the SWPPP and inspection PDFs. Sold on Gumroad at https://2chil.gumroad.com/l/stormorbit-pro; activated in the Pro tab with “Already bought? Activate license” (Gumroad license API, key kept in localStorage).
 
 ## Structure
 

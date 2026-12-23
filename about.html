@@ -74,12 +74,13 @@
       <p>Permit texts change. Always read the permit that covers your site and confirm the inspection frequency, rainfall trigger, corrective-action deadline, personnel requirements (for example QSD/QSP in California) and recordkeeping rules before you rely on a summary.</p>
 
       <h2>Why browser-local?</h2>
-      <p>A SWPPP and its inspection logs carry the site's layout, operator and personnel contacts, BMP locations, corrective actions and dated photographs — records that stay on site or in a permit file for years. Keeping them in your own browser means nothing is uploaded to an unknown server, the tool works in the field without a connection, and you can verify it: open DevTools → Network, reload, and the only requests are to this site's own files.</p>
+      <p>A SWPPP and its inspection logs carry the site's layout, operator and personnel contacts, BMP locations, corrective actions and dated photographs — records that stay on site or in a permit file for years. Keeping them in your own browser means nothing is uploaded to an unknown server, the tool works in the field without a connection, and you can verify it: open DevTools → Network, reload, and the only requests are to this site's own files (plus Gumroad's license API, called only when you activate a Pro license).</p>
 
       <h2>Technology &amp; licenses</h2>
       <ul>
         <li><a href="https://pdf-lib.js.org/" rel="noopener">pdf-lib</a> 1.17.1 (MIT) for vector PDF creation, served from this site (no CDN).</li>
         <li>No analytics, no cookies, no advertising scripts, no external fonts.</li>
+        <li>Pro ($19 one-time, lifetime license, sold on Gumroad at <a href="https://2chil.gumroad.com/l/stormorbit-pro">2chil.gumroad.com/l/stormorbit-pro</a>): unlimited saved sites, an annual inspection ZIP, and a custom company logo and signature block. The free builder stays free.</li>
         <li>Offline: a small service worker (<code>sw.js</code>) caches this page's own files after the first load; the web app manifest is <code>manifest.webmanifest</code>.</li>
       </ul>
 

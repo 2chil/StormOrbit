@@ -190,8 +190,8 @@ async def main():
 
         pc = norm(await page.inner_text("#permitCard"))
         check("live: default permit card = EPA 2022 CGP", "EPA 2022 Construction General Permit" in pc and "0.25 inches" in pc and "7 calendar days" in pc and "Part 4.2" in pc, pc[:200])
-        check("live: Pro tab explains planned $29 (not on sale)", "Planned — not on sale yet" in (await page.inner_text("#panel-pro")) and "$29" in (await page.inner_text("#panel-pro")))
-        check("live: no payment link anywhere (no gumroad)", "gumroad" not in (await page.content()).lower())
+        check("live: Pro tab live: Gumroad $19 + Activate license + modal", "$19" in (await page.inner_text("#panel-pro")) and (await page.get_attribute("#proBuyBtn", "href")) == "https://2chil.gumroad.com/l/stormorbit-pro" and "Already bought? Activate license" in (await page.inner_text("#panel-pro")) and await page.locator("#proModal").count() == 1)
+        check("live: pro.js loaded in page", await page.evaluate("!!window.StormPro"))
 
         # permit switching
         await page.select_option("#permit-type", "ca2022")

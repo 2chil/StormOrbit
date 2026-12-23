@@ -44,7 +44,7 @@
       "browserRequirements": "Modern browser with JavaScript (Chrome, Edge, Firefox, Safari)",
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
-        { "@type": "Offer", "name": "StormOrbit Pro — Lifetime License (planned, not on sale yet)", "price": "29", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder" }
+        { "@type": "Offer", "name": "StormOrbit Pro — Lifetime License", "price": "19", "priceCurrency": "USD", "url": "https://2chil.gumroad.com/l/stormorbit-pro" }
       ],
       "featureList": [
         "DRAFT SWPPP builder: project and permit information, site description, receiving waters",
@@ -53,7 +53,7 @@
         "EPA CGP-style inspection report: rainfall, weather, inspector, Pass/Fail/N/A per BMP, corrective actions",
         "Site photo log with automatic browser-side resize and captions",
         "Letter-size vector PDF export with pdf-lib (no watermark), JSON backup and restore, localStorage autosave, offline PWA",
-        "Pro ($29 one-time, planned): unlimited sites, annual inspection ZIP, custom logo and signature block, state templates",
+        "Pro ($19 one-time): unlimited saved sites in a local library, annual inspection ZIP (one PDF per saved inspection), custom company logo and signature block on SWPPP and inspection PDFs",
         "100% browser-local processing: no upload, no account, no server storage"
       ]
     },
@@ -89,7 +89,7 @@
         {
           "@type": "Question",
           "name": "Is StormOrbit Pro on sale now?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Pro ($29 one-time) is planned — not on sale yet. There is no payment link. Planned Pro features include unlimited sites, annual inspection ZIP export, a custom company logo and signature block, and state-specific templates." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. StormOrbit Pro is an optional one-time $19 lifetime license: unlimited saved sites in a local site library (free: 1 saved site), an annual inspection ZIP (one PDF for every inspection saved on the site), and a custom company logo and signature block on the SWPPP and inspection PDFs. The free tool stays free. Buy it on Gumroad at 2chil.gumroad.com/l/stormorbit-pro; the license key is emailed and shown on the receipt. Open the Pro tab and click Already bought? Activate license." }
         }
       ]
     }
@@ -139,7 +139,7 @@
       <div class="tab-row" role="tablist" aria-label="StormOrbit sections">
         <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="swppp">1 · SWPPP Draft</button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inspect">2 · Inspection Log</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="pro">3 · Pro (planned)</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="pro">3 · Pro</button>
       </div>
       <div class="tool-actions">
         <span class="autosave-state" id="autosaveState">Autosave: on</span>
@@ -443,23 +443,68 @@
 
     <!-- ================= PANEL 3: PRO ================= -->
     <div class="tab-panel" id="panel-pro" role="tabpanel" hidden>
-      <section class="card">
+      <section class="card" id="proBox">
         <div class="card-head">
           <div>
-            <h2>StormOrbit Pro <span class="price-tag">$29 <small>one-time · lifetime</small></span></h2>
-            <p class="card-sub">Planned tier. The free builder stays free; core drafting and PDF export are not limited.</p>
+            <h2>StormOrbit Pro <span class="price-tag">$19 <small>one-time · lifetime</small></span></h2>
+            <p class="card-sub">The free builder stays free: the SWPPP draft, 20-BMP checklist, inspections, photos, vector PDFs and JSON backups are not limited. Pro is a one-time $19 lifetime license for teams running more than one site.</p>
           </div>
-          <span class="badge planned">Planned — not on sale yet</span>
+          <span class="pro-pill">Pro — $19 one-time · Lifetime license</span>
         </div>
         <div class="pro-grid">
-          <div class="pro-feature"><strong>Unlimited sites &amp; inspections</strong><span>Switch between multiple projects in one place (free: one site profile in this browser).</span></div>
-          <div class="pro-feature"><strong>Annual inspection ZIP</strong><span>Export every inspection PDF for a site as one ZIP for the permit file.</span></div>
-          <div class="pro-feature"><strong>Custom logo &amp; signature block</strong><span>Put your company logo, letterhead and a signature block on the SWPPP and inspection PDFs.</span></div>
-          <div class="pro-feature"><strong>State-specific templates</strong><span>California QSD/QSP packet, Texas SWP3, Florida and other state permit templates.</span></div>
-          <div class="pro-feature"><strong>Priority support &amp; feature requests</strong><span>Tell us what your permit requires.</span></div>
-          <div class="pro-feature"><strong>One-time price — no subscription</strong><span>Planned at $29. There is no payment link yet: Pro is not on sale.</span></div>
+          <div class="pro-feature"><strong>Unlimited saved sites</strong><span>Keep many SWPPP sites in a local site library and switch between them in one click (free: 1 saved site).</span></div>
+          <div class="pro-feature"><strong>Annual inspection ZIP</strong><span>Export one PDF for every inspection saved on the current site as a single ZIP for the permit file.</span></div>
+          <div class="pro-feature"><strong>Custom logo &amp; signature block</strong><span>Upload your company logo and set a signer name and title, drawn on the SWPPP and inspection PDFs.</span></div>
+          <div class="pro-feature"><strong>One-time price — no subscription</strong><span>$19 once, lifetime license, one key works on every browser and device you use.</span></div>
         </div>
-        <div class="note-box warn" style="margin-top:14px">Pro is <strong>planned — not on sale yet</strong>. No checkout link is provided and no license is required to use everything in the free builder.</div>
+        <div class="pro-buy">
+          <a class="btn-primary" id="proBuyBtn" href="https://2chil.gumroad.com/l/stormorbit-pro" target="_blank" rel="noopener">Buy StormOrbit Pro — $19</a>
+          <button class="btn-secondary" type="button" id="proActivateBtn">Already bought? Activate license</button>
+          <div class="pro-state" id="proState"><span class="pro-state-dot" aria-hidden="true"></span><span id="proStateText">Pro is not active on this browser yet.</span></div>
+        </div>
+        <p class="small muted" style="margin-top:10px">Checkout is handled by Gumroad. License keys are verified with Gumroad's license API — your site data, BMPs and inspections are never sent anywhere. The disclaimer and browser-local processing stay in every tier.</p>
+      </section>
+
+      <section class="card" id="proLibraryBlock">
+        <h2>Site library <span class="pro-tag">Pro</span></h2>
+        <p class="card-sub">Save the current site (SWPPP, BMPs and every inspection) in this browser and load it again in one click. Free keeps 1 saved site; Pro unlocks unlimited sites.</p>
+        <div class="pro-row">
+          <label class="full"><span>Site name</span><input id="proSiteName" type="text" autocomplete="off" placeholder="e.g. Elm Creek Business Park" /></label>
+          <button class="btn-secondary btn-sm" type="button" id="proSaveSiteBtn">Save current site</button>
+        </div>
+        <p class="small muted" id="proLibraryHint">Free saves 1 site slot. Pro unlocks unlimited sites.</p>
+        <div id="proSiteList"></div>
+        <p class="small muted" id="proSiteEmpty" hidden>No saved sites yet.</p>
+      </section>
+
+      <section class="card" id="proBrandBlock">
+        <div class="card-head">
+          <div>
+            <h2>Logo &amp; signature block <span class="pro-tag">Pro</span></h2>
+            <p class="card-sub">Put your company logo and a pre-printed signer name and title on the SWPPP and inspection PDFs. PNG or JPG up to 1 MB.</p>
+          </div>
+          <div class="tool-actions">
+            <input type="file" id="proLogoInput" accept="image/png,image/jpeg" hidden />
+            <button class="btn-secondary btn-sm" type="button" id="proLogoBtn">Upload logo</button>
+            <button class="btn-ghost btn-sm" type="button" id="proLogoClearBtn">Remove logo</button>
+          </div>
+        </div>
+        <img id="proLogoPreview" class="pro-logo-preview" alt="Company logo preview" hidden />
+        <div class="pro-row">
+          <label class="full"><span>Signature name</span><input id="proSignName" type="text" autocomplete="off" placeholder="e.g. Jordan Lee, QSP" /></label>
+          <label class="full"><span>Signature title / credential</span><input id="proSignTitle" type="text" autocomplete="off" placeholder="e.g. Qualified Stormwater Professional" /></label>
+          <button class="btn-secondary btn-sm" type="button" id="proSignSaveBtn">Save signature</button>
+        </div>
+        <p class="small muted" id="proSignHint">Drawn above the first signature line on the SWPPP and inspection PDFs.</p>
+      </section>
+
+      <section class="card" id="proZipBlock">
+        <h2>Annual inspection ZIP <span class="pro-tag">Pro</span></h2>
+        <p class="card-sub">Build one PDF for every inspection saved on the current site and download them together as one ZIP. <span id="proZipCount"></span></p>
+        <div class="tool-actions">
+          <button class="btn-primary btn-sm" type="button" id="proInspectionZipBtn">Download inspection ZIP</button>
+        </div>
+        <p class="small muted" id="proZipHint">The annual inspection ZIP is part of Pro — free keeps unlimited single PDF exports and JSON backups.</p>
       </section>
 
       <section class="card">
@@ -474,7 +519,7 @@
           <button class="btn-danger btn-sm" type="button" id="btnClearAll">Clear all data</button>
         </div>
         <div class="note-box" style="margin-top:12px">
-          <strong>Offline &amp; installable:</strong> after this page loads once, a service worker caches the HTML, CSS, JavaScript and pdf-lib so StormOrbit reopens without a connection on this device (manifest: <code>manifest.webmanifest</code>). <strong>Zero upload:</strong> open DevTools → Network and reload — every request is to this site only.
+          <strong>Offline &amp; installable:</strong> after this page loads once, a service worker caches the HTML, CSS, JavaScript and pdf-lib so StormOrbit reopens without a connection on this device (manifest: <code>manifest.webmanifest</code>). <strong>Zero upload:</strong> open DevTools → Network and reload — every request is to this site only (plus Gumroad's license API when you activate a Pro license).
         </div>
         <div class="note-box warn" style="margin-top:10px">
           <strong>Reminder:</strong> DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.
@@ -530,10 +575,40 @@
   </div>
 </footer>
 
+<!-- ===== PRO ACTIVATION MODAL ===== -->
+<div class="modal-backdrop" id="proModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <button type="button" class="modal-close" id="btnProClose" aria-label="Close">×</button>
+    <span class="pro-pill">Pro</span>
+    <h2 id="proModalTitle">Unlock StormOrbit Pro — $19 lifetime</h2>
+    <p class="modal-lead">One-time payment. One license key works on every browser and device you use.</p>
+    <ul class="modal-features"><li>Unlimited saved sites in a local site library</li><li>Annual inspection ZIP — one PDF per saved inspection</li><li>Custom company logo and signature block on PDFs</li><li>Priority email support — the free tool stays free forever</li></ul>
+    <div class="modal-buy-row">
+      <a class="btn-primary" id="proModalBuy" href="https://2chil.gumroad.com/l/stormorbit-pro" target="_blank" rel="noopener">Buy on Gumroad — $19</a>
+      <span class="modal-buy-note">Opens Gumroad checkout in a new tab. Your key appears on the receipt and by email.</span>
+    </div>
+    <div class="modal-divider"><span>Already bought? Activate your license</span></div>
+    <div class="modal-activate" id="modalActivate">
+      <label class="field">
+        <span>License key</span>
+        <input type="text" id="licenseKeyInput" placeholder="Paste your Gumroad license key" autocomplete="off" spellcheck="false" />
+      </label>
+      <button type="button" class="btn-primary" id="btnActivate">Activate license</button>
+    </div>
+    <p class="license-status" id="licenseStatus" role="status" aria-live="polite"></p>
+    <div class="modal-active" id="modalActive" hidden>
+      <p><strong>Pro is active on this browser.</strong></p>
+      <p class="modal-active-key" id="modalActiveKey"></p>
+      <button type="button" class="btn-secondary" id="btnDeactivate">Deactivate this browser</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/vendor/pdf-lib.min.js"></script>
 <script src="assets/library.js"></script>
+<script src="assets/pro.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

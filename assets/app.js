@@ -6,6 +6,8 @@
   var LIB = window.STORM_LIB;
   var APP_NAME = "StormOrbit";
   var STORAGE_KEY = "stormorbit_data_v1";
+  var PRO_SITES_KEY = "stormorbit_pro_sites_v1";
+  var PRO_BRAND_KEY = "stormorbit_brand_v1";
   var DISCLAIMER = "DRAFT SWPPP & inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.";
 
   var DEFAULT_SPILL_PROCEDURES = [
@@ -885,11 +887,16 @@
     }
   }
 
-  function sigBlock(flow, rows) {
+  function sigBlock(flow, rows, useBrand) {
     // rows: array of [leftLabel, rightLabel] or single string lines
-    rows.forEach(function (row) {
+    var brand = useBrand ? activeBrand() : null;
+    rows.forEach(function (row, idx) {
       flow.ensure(48);
       flow.y -= 26;
+      if (idx === 0 && brand && brand.signName) {
+        var st = brand.signName + (brand.signTitle ? ", " + brand.signTitle : "");
+        flow.page.drawText(winAnsiSafe(st), { x: flow.marginX + 4, y: flow.y + 3, size: 8.4, font: flow.fonts.regular, color: PDFLib.rgb(0.1, 0.16, 0.24) });
+      }
       flow.page.drawLine({ start: { x: flow.marginX, y: flow.y }, end: { x: flow.marginX + 250, y: flow.y }, thickness: 0.8, color: PDFLib.rgb(0.2, 0.26, 0.34) });
       flow.page.drawLine({ start: { x: flow.marginX + 290, y: flow.y }, end: { x: flow.marginX + 420, y: flow.y }, thickness: 0.8, color: PDFLib.rgb(0.2, 0.26, 0.34) });
       flow.y -= 11;
@@ -929,6 +936,7 @@
     var bold = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
     var flow = new Flow(doc, { regular: regular, bold: bold });
     flow.headerLine = "SWPPP (DRAFT) — " + (s.project || "") + " — " + permit.short;
+    await applyProLogo(flow);
 
     // Cover block
     flow.para("STORMWATER POLLUTION PREVENTION PLAN (SWPPP)", { size: 18, bold: true, color: PDFLib.rgb(0.05, 0.1, 0.16) });
@@ -1065,7 +1073,7 @@
     flow.sectionTitle("9. Certification & Signature (DRAFT)");
     flow.para("Draft certification for review — verify the exact certification language required by your permit before signing.", { size: 8.6, color: PDFLib.rgb(0.42, 0.48, 0.56) });
     flow.para("SWPPP Preparer: " + (s.preparerName || "____________________") + (s.preparerTitle ? ", " + s.preparerTitle : ""), { size: 9.4 });
-    sigBlock(flow, [["SWPPP preparer signature", "Date"]]);
+    sigBlock(flow, [["SWPPP preparer signature", "Date"]], true);
     flow.para("Operator: " + (s.opName || "____________________"), { size: 9.4 });
     sigBlock(flow, [["Operator signature", "Date"]]);
     flow.y -= 4;
@@ -1096,6 +1104,7 @@
     var bold = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
     var flow = new Flow(doc, { regular: regular, bold: bold });
     flow.headerLine = "Stormwater inspection report (DRAFT) — " + (s.project || "") + " — " + (ins.date || "");
+    await applyProLogo(flow);
 
     flow.para("CONSTRUCTION SITE STORMWATER INSPECTION REPORT", { size: 15.5, bold: true, color: PDFLib.rgb(0.05, 0.1, 0.16) });
     flow.para("DRAFT — " + permit.short + " — " + typeLabel(ins.type), { size: 10, bold: true, color: PDFLib.rgb(0.04, 0.34, 0.42), spaceAfter: 6 });
@@ -1203,7 +1212,7 @@
     flow.para((ins.compliance === "No incidents of non-compliance observed" ? "[X] " : "[  ] ") + "No incidents of non-compliance observed — the site is in compliance with the SWPPP and the applicable permit for the items inspected.", { size: 8.8 });
     flow.para((ins.compliance !== "No incidents of non-compliance observed" ? "[X] " : "[  ] ") + "Incidents of non-compliance observed — described in the notes and corrective actions above.", { size: 8.8, spaceAfter: 4 });
     flow.para("Inspected by: " + (ins.name || "____________________"), { size: 9.4 });
-    sigBlock(flow, [["Inspector signature", "Date"]]);
+    sigBlock(flow, [["Inspector signature", "Date"]], true);
     flow.para("Reviewed by (Operator / responsible authority)", { size: 9.4 });
     sigBlock(flow, [["Reviewer signature", "Date"]]);
     flow.para(DISCLAIMER, { size: 8, color: PDFLib.rgb(0.5, 0.2, 0.07) });
@@ -1611,6 +1620,267 @@
     });
   }
 
+  // ---------- Pro: site library, logo & signature block, inspection ZIP ----------
+  var PRO_LIMIT = 1;
+  function isPro() { return !!(window.StormPro && window.StormPro.isActive()); }
+  function track(name, params) {
+    try { if (typeof window.rltTrack === "function") window.rltTrack(name, params || {}); } catch (e) { }
+  }
+  function gate(feature, message) {
+    track("pro_gate_click", { feature: feature });
+    toast(message || "This is a Pro feature. Activate a license to use it.");
+    if (window.StormPro) window.StormPro.openModal();
+  }
+  function proReadStore(key, fallback) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  function proWriteStore(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+  function proBrand() {
+    var b = proReadStore(PRO_BRAND_KEY, null);
+    if (!b || typeof b !== "object") return { logo: "", signName: "", signTitle: "" };
+    return { logo: typeof b.logo === "string" ? b.logo : "", signName: String(b.signName || ""), signTitle: String(b.signTitle || "") };
+  }
+  function activeBrand() { return isPro() ? proBrand() : { logo: "", signName: "", signTitle: "" }; }
+  async function embedBrandImage(doc, dataUrl) {
+    if (!dataUrl) return null;
+    var m = /^data:image\/(png|jpe?g);base64,(.+)$/i.exec(dataUrl);
+    if (!m) return null;
+    try {
+      var bin = atob(m[2]);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return m[1].toLowerCase() === "png" ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+    } catch (e) { return null; }
+  }
+  async function applyProLogo(flow) {
+    var brand = activeBrand();
+    if (!brand.logo) return;
+    try {
+      var img = await embedBrandImage(flow.doc, brand.logo);
+      if (!img) return;
+      var sc = Math.min(96 / (img.width || 200), 22 / (img.height || 60));
+      var w = (img.width || 200) * sc, h = (img.height || 60) * sc;
+      flow.page.drawImage(img, { x: 612 - 54 - w, y: 792 - 30 - h, width: w, height: h });
+    } catch (e) { /* the logo must never break the PDF */ }
+  }
+
+  /* local ZIP writer (Store / Deflate-raw via CompressionStream) */
+  var CRC_TABLE = null;
+  function crcTable() {
+    if (CRC_TABLE) return CRC_TABLE;
+    var table = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[n] = c >>> 0;
+    }
+    CRC_TABLE = table;
+    return table;
+  }
+  function crc32(bytes) {
+    var table = crcTable();
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ table[(crc ^ bytes[i]) & 0xFF];
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function dosDateTime(d) {
+    var time = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((Math.floor(d.getSeconds() / 2)) & 31);
+    var date = (((d.getFullYear() - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+    return { time: time, date: date };
+  }
+  async function deflateRaw(bytes) {
+    if (typeof CompressionStream === "undefined" || typeof Response === "undefined") return null;
+    try {
+      var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    } catch (e) { return null; }
+  }
+  async function buildZip(entries) {
+    var encoder = new TextEncoder();
+    var stamp = dosDateTime(new Date());
+    var parts = [], central = [], offset = 0;
+    for (var i = 0; i < entries.length; i++) {
+      var nameBytes = encoder.encode(entries[i].name);
+      var raw = entries[i].data instanceof Uint8Array ? entries[i].data : new Uint8Array(entries[i].data);
+      var crc = crc32(raw);
+      var method = 0, payload = raw;
+      if (raw.length > 512) {
+        var deflated = await deflateRaw(raw);
+        if (deflated && deflated.length < raw.length) { method = 8; payload = deflated; }
+      }
+      var local = new Uint8Array(30 + nameBytes.length);
+      var lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, method, true); lv.setUint16(10, stamp.time, true); lv.setUint16(12, stamp.date, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, payload.length, true); lv.setUint32(22, raw.length, true);
+      lv.setUint16(26, nameBytes.length, true); lv.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+      parts.push(local, payload);
+      var cd = new Uint8Array(46 + nameBytes.length);
+      var cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, method, true); cv.setUint16(12, stamp.time, true); cv.setUint16(14, stamp.date, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, payload.length, true); cv.setUint32(24, raw.length, true);
+      cv.setUint16(28, nameBytes.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+      cd.set(nameBytes, 46);
+      central.push(cd);
+      offset += local.length + payload.length;
+    }
+    var centralSize = 0;
+    for (var j = 0; j < central.length; j++) centralSize += central[j].length;
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+    var total = offset + centralSize + eocd.length;
+    var out = new Uint8Array(total), pos = 0;
+    for (var a = 0; a < parts.length; a++) { out.set(parts[a], pos); pos += parts[a].length; }
+    for (var b = 0; b < central.length; b++) { out.set(central[b], pos); pos += central[b].length; }
+    out.set(eocd, pos);
+    return out;
+  }
+
+  function proSitesAll() {
+    var a = proReadStore(PRO_SITES_KEY, []);
+    return Array.isArray(a) ? a : [];
+  }
+  function fmtSavedAt(iso) {
+    try { var d = new Date(iso); return d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch (e) { return iso || ""; }
+  }
+  function proRefreshSites() {
+    var listEl = $("proSiteList"), emptyEl = $("proSiteEmpty"), hintEl = $("proLibraryHint");
+    if (!listEl) return;
+    var list = proSitesAll();
+    list.sort(function (a, b) { return String(b.savedAt || "").localeCompare(String(a.savedAt || "")); });
+    if (hintEl) hintEl.textContent = isPro() ? "Pro: unlimited saved sites in this browser." : "Free saves " + PRO_LIMIT + " site slot. Pro unlocks unlimited sites.";
+    if (emptyEl) emptyEl.hidden = list.length > 0;
+    listEl.innerHTML = list.map(function (rec) {
+      var proj = rec.state && rec.state.site ? rec.state.site.project : "";
+      var nIns = rec.state && Array.isArray(rec.state.inspections) ? rec.state.inspections.length : 0;
+      return '<div class="pro-item" data-id="' + esc(rec.id) + '"><div><strong>' + esc(rec.name || "Untitled site") + '</strong><br /><span class="small muted">' +
+        esc([proj, nIns + " inspection" + (nIns === 1 ? "" : "s"), "saved " + fmtSavedAt(rec.savedAt)].filter(Boolean).join(" · ")) + '</span></div>' +
+        '<div class="tool-actions"><button type="button" class="btn-secondary btn-sm" data-pro-load="' + esc(rec.id) + '">Load</button>' +
+        '<button type="button" class="btn-ghost btn-sm" data-pro-del="' + esc(rec.id) + '">Delete</button></div></div>';
+    }).join("");
+    var zc = $("proZipCount");
+    if (zc) zc.textContent = state && state.inspections ? (state.inspections.length + " inspection" + (state.inspections.length === 1 ? "" : "s") + " saved on this site.") : "";
+  }
+  function proSaveSite() {
+    var nameEl = $("proSiteName");
+    var name = (nameEl && nameEl.value.trim()) || (state.site && (state.site.project || state.site.address)) || ("Site " + new Date().toLocaleDateString());
+    var list = proSitesAll();
+    if (!isPro() && list.length >= PRO_LIMIT) { gate("site_library", "Free saves 1 site. Activate Pro to keep unlimited sites."); return; }
+    var id = "site_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    list.push({ id: id, name: name, savedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)) });
+    if (!proWriteStore(PRO_SITES_KEY, list)) { toast("Could not save the site (browser storage may be full — export a JSON backup)."); return; }
+    if (nameEl) nameEl.value = "";
+    proRefreshSites();
+    toast("Site saved to this browser: " + name);
+  }
+  function proLoadSite(id) {
+    var list = proSitesAll();
+    var rec = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) rec = list[i];
+    if (!rec) { toast("That saved site was not found."); return; }
+    state = normalizeState(rec.state);
+    renderAll();
+    if (state.autosave) saveNow();
+    proRefreshSites();
+    toast("Loaded site: " + (rec.name || "Untitled site"));
+  }
+  function proDeleteSite(id) {
+    var list = proSitesAll().filter(function (x) { return x.id !== id; });
+    proWriteStore(PRO_SITES_KEY, list);
+    proRefreshSites();
+    toast("Saved site deleted from this browser.");
+  }
+  function proRenderBrand() {
+    var b = proBrand();
+    var img = $("proLogoPreview");
+    if (img) {
+      if (b.logo) { img.src = b.logo; img.hidden = false; } else { img.removeAttribute("src"); img.hidden = true; }
+    }
+    var sn = $("proSignName"), st = $("proSignTitle");
+    if (sn) sn.value = b.signName;
+    if (st) st.value = b.signTitle;
+  }
+  function proLogoPicked(file) {
+    if (!file) return;
+    if (!isPro()) { gate("logo", "The company logo is a Pro feature. Activate a license to use it."); return; }
+    if (file.size > 1024 * 1024) { toast("Logo is too large (max 1 MB)."); return; }
+    if (!/^image\/(png|jpeg)$/i.test(file.type)) { toast("Upload a PNG or JPG logo."); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var b = proBrand(); b.logo = String(fr.result || "");
+      if (!proWriteStore(PRO_BRAND_KEY, b)) { toast("Could not save the logo in this browser."); return; }
+      proRenderBrand();
+      toast("Logo saved — it will be drawn on the SWPPP and inspection PDFs.");
+    };
+    fr.readAsDataURL(file);
+  }
+  function proSaveSignature() {
+    if (!isPro()) { gate("signature", "The signature block is a Pro feature. Activate a license to use it."); return; }
+    var b = proBrand();
+    b.signName = $("proSignName") ? $("proSignName").value.trim() : "";
+    b.signTitle = $("proSignTitle") ? $("proSignTitle").value.trim() : "";
+    if (!proWriteStore(PRO_BRAND_KEY, b)) { toast("Could not save the signature in this browser."); return; }
+    toast("Signature block saved — it will be drawn above the signature line on PDFs.");
+  }
+  async function proDownloadInspectionZip() {
+    if (!isPro()) { gate("inspection_zip", "The annual inspection ZIP is a Pro feature. Activate a license to use it."); return; }
+    if (!state.inspections.length) { toast("No inspections saved on this site yet."); return; }
+    var btn = $("proInspectionZipBtn");
+    var old = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Building ZIP…"; }
+    try {
+      var entries = [], manifest = [];
+      var enc = new TextEncoder();
+      var base = slug(state.site.project || "site");
+      for (var i = 0; i < state.inspections.length; i++) {
+        var ins = state.inspections[i];
+        var bytes = await buildInspectionPdf(ins);
+        var name = "StormOrbit-" + base + "-inspection-" + (ins.date || "undated") + "-" + (i + 1) + ".pdf";
+        entries.push({ name: name, data: bytes });
+        manifest.push({ file: name, date: ins.date || "", type: typeLabel(ins.type), inspector: ins.name || "" });
+      }
+      entries.push({ name: "manifest.json", data: enc.encode(JSON.stringify({ app: "StormOrbit", project: state.site.project || "", exportedAt: new Date().toISOString(), inspections: manifest }, null, 2)) });
+      var zip = await buildZip(entries);
+      saveBlob(new Blob([zip], { type: "application/zip" }), "stormorbit-inspections.zip");
+      toast("Inspection ZIP downloaded — " + state.inspections.length + " PDF" + (state.inspections.length === 1 ? "" : "s") + " + manifest.");
+    } catch (e) {
+      console.error(e);
+      toast("Could not build the inspection ZIP: " + (e && e.message ? e.message : e));
+    } finally { if (btn) { btn.disabled = false; btn.textContent = old; } }
+  }
+  function proWire() {
+    window.__toast = toast;
+    var b = $("proSaveSiteBtn"); if (b) b.addEventListener("click", proSaveSite);
+    var listEl = $("proSiteList");
+    if (listEl) listEl.addEventListener("click", function (e) {
+      var t = e.target;
+      var load = t && t.closest ? t.closest("[data-pro-load]") : null;
+      var del = t && t.closest ? t.closest("[data-pro-del]") : null;
+      if (load) proLoadSite(load.getAttribute("data-pro-load"));
+      else if (del) proDeleteSite(del.getAttribute("data-pro-del"));
+    });
+    var lb = $("proLogoBtn"); if (lb) lb.addEventListener("click", function () {
+      if (!isPro()) { gate("logo", "The company logo is a Pro feature. Activate a license to use it."); return; }
+      $("proLogoInput").click();
+    });
+    var li = $("proLogoInput"); if (li) li.addEventListener("change", function () { proLogoPicked(li.files && li.files[0]); li.value = ""; });
+    var lc = $("proLogoClearBtn"); if (lc) lc.addEventListener("click", function () {
+      if (!isPro()) { gate("logo", "The company logo is a Pro feature. Activate a license to use it."); return; }
+      var br = proBrand(); br.logo = ""; proWriteStore(PRO_BRAND_KEY, br); proRenderBrand(); toast("Logo removed.");
+    });
+    var ss = $("proSignSaveBtn"); if (ss) ss.addEventListener("click", proSaveSignature);
+    var zb = $("proInspectionZipBtn"); if (zb) zb.addEventListener("click", proDownloadInspectionZip);
+    if (window.StormPro) window.StormPro.onChange(function () { proRefreshSites(); proRenderBrand(); });
+  }
+
   // ---------- bootstrap ----------
   function renderAll() {
     renderSiteFields();
@@ -1640,6 +1910,9 @@
     bindRowEvents("correctiveBody", "corrective");
     bindInspectionEvents();
     bindTopActions();
+    proWire();
+    proRefreshSites();
+    proRenderBrand();
     if (!loaded) updateCompleteness();
 
     // offline support: cache-first service worker (same origin only)

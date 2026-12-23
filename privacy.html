@@ -57,7 +57,7 @@
       </ul>
 
       <h2>What is transmitted</h2>
-      <p>Only the normal request for this site's own files when you load the page: <code>index.html</code>, <code>assets/style.css</code>, <code>assets/library.js</code>, <code>assets/app.js</code>, <code>assets/vendor/pdf-lib.min.js</code> and the icons/manifest. Every request is a GET to the same origin (runlocaltools.com). There are no calls to fonts, CDNs, analytics, ads or any other third party. You can verify: open DevTools → Network, reload, and check the host column.</p>
+      <p>Only the normal request for this site's own files when you load the page: <code>index.html</code>, <code>assets/style.css</code>, <code>assets/library.js</code>, <code>assets/pro.js</code>, <code>assets/app.js</code>, <code>assets/vendor/pdf-lib.min.js</code> and the icons/manifest. Every request is a GET to the same origin (runlocaltools.com). The single exception is Gumroad's license API (<code>api.gumroad.com</code>), called only when you click “Activate license” in the Pro tab (or during a 7-day re-check of an active license) to verify your license key; your site data is never sent. There are no calls to fonts, CDNs, analytics, ads or any other third party. You can verify: open DevTools → Network, reload, and check the host column.</p>
 
       <h2>Your exports</h2>
       <p>PDFs and JSON backups are generated entirely in your browser and saved through your browser's normal download mechanism. They go to your device (usually the Downloads folder) and nowhere else. Treat exported files as confidential site records.</p>
