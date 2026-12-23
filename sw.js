@@ -1,5 +1,5 @@
 /* StormOrbit offline cache — same-origin assets only. No network requests to any third party. */
-const CACHE = "stormorbit-v2";
+const CACHE = "stormorbit-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,9 +7,15 @@ const ASSETS = [
   "./faq.html",
   "./privacy.html",
   "./404.html",
+  "./swppp-template.html",
+  "./swppp-inspection-checklist.html",
+  "./stormwater-inspection-report-template.html",
+  "./free-swppp-builder.html",
   "./assets/style.css",
   "./assets/library.js",
   "./assets/pro.js",
+  "./assets/ga-init.js",
+  "./assets/consent.js",
   "./assets/app.js",
   "./assets/vendor/pdf-lib.min.js",
   "./assets/favicon.svg",

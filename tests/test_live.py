@@ -106,8 +106,9 @@ def static_checks():
 
     for p in ["about.html", "faq.html", "privacy.html", "404.html", "robots.txt", "sitemap.xml", "manifest.webmanifest", "sw.js",
               "THIRD_PARTY_LICENSES.md", "README.md",
-              "assets/style.css", "assets/library.js", "assets/app.js", "assets/vendor/pdf-lib.min.js",
-              "assets/og-image.png", "assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png"]:
+              "swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html",
+              "assets/style.css", "assets/library.js", "assets/app.js", "assets/pro.js", "assets/consent.js", "assets/ga-init.js",
+              "assets/vendor/pdf-lib.min.js", "assets/og-image.png", "assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png"]:
         st, b, _ = http_get(LIVE + p)
         check("live static 200: " + p, st == 200 and len(b) > 0, st)
 
@@ -116,7 +117,8 @@ def static_checks():
     root = ET.fromstring(sm)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall("s:url/s:loc", ns)]
-    check("live sitemap 4 URLs", len(locs) == 4 and CANON in smt and CANON + "faq.html" in locs, locs)
+    check("live sitemap 8 URLs", len(locs) == 8 and CANON in smt and CANON + "faq.html" in locs, locs)
+    check("live sitemap has pSEO pages", all(CANON + s in locs for s in ["swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html"]), locs)
 
     st, rb, _ = http_get(LIVE + "robots.txt")
     check("live robots sitemap", b"Sitemap: https://stormorbit.runlocaltools.com/sitemap.xml" in rb)
@@ -132,7 +134,7 @@ def static_checks():
     check("live manifest PWA", m.get("display") == "standalone" and m.get("start_url") == "./" and len(m.get("icons", [])) >= 2)
 
     st, sw, _ = http_get(LIVE + "sw.js")
-    check("live sw.js caches local assets", "caches.open" in sw.decode() and "./assets/app.js" in sw.decode())
+    check("live sw.js caches local assets + v3", "caches.open" in sw.decode() and "./assets/app.js" in sw.decode() and "stormorbit-v3" in sw.decode() and "./assets/consent.js" in sw.decode())
 
     for name, canon in {"about.html": CANON + "about.html", "faq.html": CANON + "faq.html", "privacy.html": CANON + "privacy.html"}.items():
         st, b, _ = http_get(LIVE + name)
@@ -432,8 +434,10 @@ async def main():
         check("live: reload restores inspection", "1 photo" in (await page.inner_text("#photoCount")))
 
         # network audit
-        bad_host = [r for r in reqs if not (r["url"].startswith("https://stormorbit.runlocaltools.com/") or r["url"].startswith("data:") or r["url"].startswith("blob:"))]
-        check("live network: only stormorbit.runlocaltools.com requests", len(bad_host) == 0, bad_host[:3])
+        def _ga(u):
+            return ("googletagmanager.com" in u) or ("google-analytics.com" in u) or ("analytics.google.com" in u)
+        bad_host = [r for r in reqs if not (r["url"].startswith("https://stormorbit.runlocaltools.com/") or r["url"].startswith("data:") or r["url"].startswith("blob:") or _ga(r["url"]))]
+        check("live network: only stormorbit.runlocaltools.com + GA4 requests", len(bad_host) == 0, bad_host[:3])
         check("live network: GET only, no bodies", all(r["method"] == "GET" and r["post"] is None for r in reqs))
         check("live: no console/page errors", len(errs) == 0, errs[:5])
         await ctx.close()

@@ -1,5 +1,5 @@
 /* StormOrbit — DRAFT SWPPP & construction stormwater inspection log builder.
-   100% browser-local: no upload, no account, no analytics, no external requests. */
+   100% browser-local: no upload, no account, no external requests; optional Google Analytics 4 only after consent. */
 (function () {
   "use strict";
 
@@ -1229,6 +1229,7 @@
       var bytes = await buildSwpppPdf();
       var name = "SWPPP-DRAFT-" + slug(state.site.project || "site") + ".pdf";
       saveBlob(new Blob([bytes], { type: "application/pdf" }), name);
+      track("pdf_export", { kind: "swppp", pro: isPro() });
       toast("SWPPP draft PDF exported — re-export as often as you need, no watermark.");
     } catch (e) {
       console.error(e);
@@ -1244,6 +1245,7 @@
       var bytes = await buildInspectionPdf(ins);
       var name = "Inspection-DRAFT-" + (ins.date || "undated") + "-" + slug(state.site.project || "site") + ".pdf";
       saveBlob(new Blob([bytes], { type: "application/pdf" }), name);
+      track("pdf_export", { kind: "inspection", pro: isPro() });
       toast("Inspection PDF exported (with " + ins.photos.length + " photo" + (ins.photos.length === 1 ? "" : "s") + ").");
     } catch (e) {
       console.error(e);
@@ -1850,6 +1852,7 @@
       entries.push({ name: "manifest.json", data: enc.encode(JSON.stringify({ app: "StormOrbit", project: state.site.project || "", exportedAt: new Date().toISOString(), inspections: manifest }, null, 2)) });
       var zip = await buildZip(entries);
       saveBlob(new Blob([zip], { type: "application/zip" }), "stormorbit-inspections.zip");
+      track("pdf_export", { kind: "inspection_zip", pro: true });
       toast("Inspection ZIP downloaded — " + state.inspections.length + " PDF" + (state.inspections.length === 1 ? "" : "s") + " + manifest.");
     } catch (e) {
       console.error(e);

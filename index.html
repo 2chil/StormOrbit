@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="assets/ga-init.js"></script>
 <title>StormOrbit — Free Local SWPPP &amp; Stormwater Inspection Builder</title>
 <meta name="description" content="Draft a construction SWPPP with a BMP checklist, spill, training and corrective-action sections, and create EPA CGP-style inspection reports with photos. 100% local PDF." />
 <link rel="canonical" href="https://stormorbit.runlocaltools.com/" />
@@ -519,7 +520,7 @@
           <button class="btn-danger btn-sm" type="button" id="btnClearAll">Clear all data</button>
         </div>
         <div class="note-box" style="margin-top:12px">
-          <strong>Offline &amp; installable:</strong> after this page loads once, a service worker caches the HTML, CSS, JavaScript and pdf-lib so StormOrbit reopens without a connection on this device (manifest: <code>manifest.webmanifest</code>). <strong>Zero upload:</strong> open DevTools → Network and reload — every request is to this site only (plus Gumroad's license API when you activate a Pro license).
+          <strong>Offline &amp; installable:</strong> after this page loads once, a service worker caches the HTML, CSS, JavaScript and pdf-lib so StormOrbit reopens without a connection on this device (manifest: <code>manifest.webmanifest</code>). <strong>Zero upload:</strong> open DevTools → Network and reload — every request is to this site only (plus Gumroad's license API when you activate a Pro license, and Google Analytics 4 only after you accept cookies).
         </div>
         <div class="note-box warn" style="margin-top:10px">
           <strong>Reminder:</strong> DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.
@@ -546,6 +547,17 @@
         </div>
       </div>
       <div class="disclaimer-inline">DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.</div>
+    </div>
+  </section>
+  <section class="container" id="guides" style="padding-bottom:34px">
+    <div class="card">
+      <h2>SWPPP &amp; stormwater inspection guides</h2>
+      <ul>
+        <li><strong><a href="swppp-template.html">SWPPP template</a></strong> — the sections a construction SWPPP draft should cover, the 20-control BMP library and the permit-based inspection schedule.</li>
+        <li><strong><a href="swppp-inspection-checklist.html">SWPPP inspection checklist</a></strong> — what to record on a construction stormwater inspection, from rainfall and Pass / Fail / N/A to corrective-action deadlines.</li>
+        <li><strong><a href="stormwater-inspection-report-template.html">Stormwater inspection report template</a></strong> — the report header, BMP table, photos and signature block for an EPA CGP-style inspection.</li>
+        <li><strong><a href="free-swppp-builder.html">Free SWPPP builder</a></strong> — what StormOrbit includes for free, what Pro adds and how it works offline.</li>
+      </ul>
     </div>
   </section>
 </main>
@@ -610,5 +622,6 @@
 <script src="assets/library.js"></script>
 <script src="assets/pro.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

@@ -86,6 +86,8 @@ def static_checks(base):
     pages = {
         "index.html": "en", "about.html": "About StormOrbit", "faq.html": "StormOrbit FAQ",
         "privacy.html": "Privacy", "404.html": "404",
+        "swppp-template.html": "SWPPP template", "swppp-inspection-checklist.html": "SWPPP inspection checklist",
+        "stormwater-inspection-report-template.html": "Stormwater inspection report template", "free-swppp-builder.html": "Free SWPPP builder",
     }
     html = {}
     for name in pages:
@@ -109,7 +111,7 @@ def static_checks(base):
         check(name + " no external script/stylesheet", not re.search(r'<script[^>]+src="https?://', h) and not re.search(r'<link[^>]+rel="stylesheet"[^>]+href="https?://', h))
         fa = html[name]
         # every <a href="http..."> is fine; ensure no google tag/analytics
-        check(name + " no analytics tags", "googletagmanager" not in fa and "gtag(" not in fa)
+        check(name + " GA4 init + consent loader", 'src="assets/ga-init.js"' in fa and 'src="assets/consent.js"' in fa)
 
     idx = html["index.html"]
     check("index title length ok", 20 <= len(re.search(r"<title>([^<]+)</title>", idx).group(1)) <= 70, len(re.search(r"<title>([^<]+)</title>", idx).group(1)))
@@ -146,8 +148,8 @@ def static_checks(base):
     root = ET.fromstring(sm)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall("s:url/s:loc", ns)]
-    check("sitemap 4 URLs", st == 200 and len(locs) == 4, locs)
-    check("sitemap has canonical + pages", CANONICAL in locs and CANONICAL + "faq.html" in locs and CANONICAL + "about.html" in locs and CANONICAL + "privacy.html" in locs)
+    check("sitemap 8 URLs", st == 200 and len(locs) == 8, locs)
+    check("sitemap has canonical + pages + pSEO", CANONICAL in locs and CANONICAL + "faq.html" in locs and CANONICAL + "about.html" in locs and CANONICAL + "privacy.html" in locs and all(CANONICAL + s in locs for s in ["swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html"]), locs)
 
     st, rb = fetch(base + "/robots.txt")
     check("robots sitemap line", st == 200 and "Sitemap: https://stormorbit.runlocaltools.com/sitemap.xml" in rb.decode())
@@ -157,7 +159,7 @@ def static_checks(base):
     check("manifest PWA", st == 200 and m.get("display") == "standalone" and m.get("start_url") == "./" and len(m.get("icons", [])) >= 2, m)
 
     st, sw = fetch(base + "/sw.js")
-    check("sw.js caches local assets", st == 200 and "caches.open" in sw.decode() and "./assets/app.js" in sw.decode())
+    check("sw.js caches local assets + v3", st == 200 and "caches.open" in sw.decode() and "./assets/app.js" in sw.decode() and "stormorbit-v3" in sw.decode() and "./assets/consent.js" in sw.decode())
 
     for a in ["assets/style.css", "assets/library.js", "assets/app.js", "assets/vendor/pdf-lib.min.js", "assets/favicon.svg", "assets/og-image.png", "assets/icon-192.png", "assets/icon-512.png"]:
         st, body = fetch(base + "/" + a)
@@ -208,6 +210,12 @@ async def main():
 
         async def on_route(route):
             req = route.request
+            if "googletagmanager.com" in req.url or "google-analytics.com" in req.url or "analytics.google.com" in req.url:
+                if "googletagmanager.com" in req.url:
+                    await route.fulfill(status=200, content_type="application/javascript", body="/* GA stub */")
+                else:
+                    await route.fulfill(status=204, body="")
+                return
             reqs.append({"url": req.url, "method": req.method, "post": req.post_data})
             await route.continue_()
         await ctx.route("**/*", on_route)
@@ -559,6 +567,13 @@ async def main():
 
         # ---------- mobile 390x844 ----------
         mctx = await browser.new_context(viewport={"width": 390, "height": 844}, accept_downloads=True, is_mobile=True, has_touch=True)
+        async def _mga(route):
+            if "googletagmanager.com" in route.request.url:
+                await route.fulfill(status=200, content_type="application/javascript", body="/* GA stub */")
+            else:
+                await route.fulfill(status=204, body="")
+        await mctx.route("https://www.googletagmanager.com/**", _mga)
+        await mctx.route("https://*.google-analytics.com/**", _mga)
         mp = await mctx.new_page()
         merrs = []
         mp.on("console", lambda m: merrs.append(m.text) if m.type == "error" else None)

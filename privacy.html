@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="assets/ga-init.js"></script>
 <title>Privacy — StormOrbit stays in your browser</title>
-<meta name="description" content="StormOrbit privacy: your SWPPP, inspection logs and photos never leave your browser. No upload, no account, no cookies, no analytics." />
+<meta name="description" content="StormOrbit privacy: your SWPPP, inspection logs and photos never leave your browser. No upload, no account; optional Google Analytics 4 only after consent." />
 <link rel="canonical" href="https://stormorbit.runlocaltools.com/privacy.html" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#060a11" />
 <meta property="og:site_name" content="StormOrbit" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Privacy — StormOrbit" />
-<meta property="og:description" content="Your SWPPP, inspections and photos stay in your browser. No upload, no account, no cookies, no analytics." />
+<meta property="og:description" content="Your SWPPP, inspections and photos stay in your browser. No upload, no account; optional Google Analytics 4 only after consent." />
 <meta property="og:url" content="https://stormorbit.runlocaltools.com/privacy.html" />
 <meta property="og:image" content="https://stormorbit.runlocaltools.com/assets/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -47,17 +48,23 @@
 
     <div class="page-card" style="margin-top:16px">
       <h2>What we collect: nothing</h2>
-      <p>StormOrbit is a static, client-side web page. It has <strong>no server, no account system, no analytics, no cookies and no advertising scripts</strong>. There is no database that can receive your information because there is no backend.</p>
+      <p>StormOrbit is a static, client-side web page. It has <strong>no server, no account system, no advertising scripts and no cookies of its own</strong>. There is no database that can receive your information because there is no backend. With your consent we use <strong>Google Analytics 4</strong> to count page visits and anonymous button clicks — denied by default, see <a href="#cookies">Cookies, analytics and Consent Mode v2</a> below.</p>
 
       <h2>What stays in your browser</h2>
       <ul>
         <li><strong>Draft data</strong> (site details, permit information, BMP selections, spill prevention, training, corrective actions and inspection records) is stored in your browser's <code>localStorage</code> under the key <code>stormorbit_data_v1</code> so autosave can restore it.</li>
         <li><strong>Photos</strong> you attach are read with the browser's FileReader, resized on an in-browser canvas (max 1200 px, JPEG) and stored in the same local draft — they are never uploaded.</li>
         <li><strong>Offline cache</strong>: a service worker (<code>sw.js</code>) caches this site's own files (HTML, CSS, JavaScript, pdf-lib, icons) in your browser's Cache Storage so the tool reopens without a connection.</li>
+        <li><strong>Consent choice</strong>: <code>stormorbit_consent</code> in localStorage (<code>granted</code> or <code>denied</code>), changeable with the <strong>Cookie settings</strong> link in the footer.</li>
       </ul>
 
       <h2>What is transmitted</h2>
-      <p>Only the normal request for this site's own files when you load the page: <code>index.html</code>, <code>assets/style.css</code>, <code>assets/library.js</code>, <code>assets/pro.js</code>, <code>assets/app.js</code>, <code>assets/vendor/pdf-lib.min.js</code> and the icons/manifest. Every request is a GET to the same origin (runlocaltools.com). The single exception is Gumroad's license API (<code>api.gumroad.com</code>), called only when you click “Activate license” in the Pro tab (or during a 7-day re-check of an active license) to verify your license key; your site data is never sent. There are no calls to fonts, CDNs, analytics, ads or any other third party. You can verify: open DevTools → Network, reload, and check the host column.</p>
+      <p>Only the normal request for this site's own files when you load the page: <code>index.html</code>, <code>assets/style.css</code>, <code>assets/library.js</code>, <code>assets/pro.js</code>, <code>assets/app.js</code>, <code>assets/ga-init.js</code>, <code>assets/consent.js</code>, <code>assets/vendor/pdf-lib.min.js</code> and the icons/manifest. Every request is a GET to the same origin (runlocaltools.com). The only exceptions are Gumroad's license API (<code>api.gumroad.com</code>), called only when you click “Activate license” in the Pro tab (or during a 7-day re-check of an active license) to verify your license key, and — only after you press <strong>Accept</strong> — the Google Analytics 4 tag (<code>googletagmanager.com/gtag/js</code>, measurement requests to <code>*.google-analytics.com</code>). Your site data is never sent. There are no calls to fonts, CDNs, ads or any other third party. You can verify: open DevTools → Network, reload, and check the host column.</p>
+
+      <h2 id="cookies">Cookies, analytics and Consent Mode v2</h2>
+      <p>StormOrbit uses <strong>Google Analytics 4</strong> (measurement ID <code>G-TLBLYSXQL2</code>) to understand how many people visit the pages and which buttons are used. Google Consent Mode v2 is set to <strong>denied</strong> by default (<code>analytics_storage: denied</code>, plus ad storage, ad user data and ad personalization set to denied). Nothing is measured until you press <strong>Accept</strong> in the cookie banner; if you decline, no analytics cookies are set.</p>
+      <p>If you accept, Google Analytics sets first-party cookies (<code>_ga</code>, <code>_ga_*</code>) and records page views and a small set of anonymous events — <code>pdf_export</code>, <code>pro_gate_click</code>, <code>pro_buy_click</code> and <code>pro_activate</code> — with non-sensitive parameters such as the document kind, the Pro feature name and the activation result. Your site details, BMP selections, inspection records, rainfall readings, photos, signature block, license key and email are never sent to Google, and the analytics tag cannot read the builder's fields.</p>
+      <p>Your choice is stored in your browser's <code>localStorage</code> under <code>stormorbit_consent</code> (<code>granted</code> or <code>denied</code>). You can change or withdraw it at any time with the <strong>Cookie settings</strong> link in the footer. Google's handling of data is described in the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
 
       <h2>Your exports</h2>
       <p>PDFs and JSON backups are generated entirely in your browser and saved through your browser's normal download mechanism. They go to your device (usually the Downloads folder) and nowhere else. Treat exported files as confidential site records.</p>
@@ -98,5 +105,6 @@
     <a href="https://medchronorbit.runlocaltools.com/">MedChronOrbit</a>
   </div>
 </footer>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>
