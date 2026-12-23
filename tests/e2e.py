@@ -43,7 +43,7 @@ OUT = ROOT.parent / "test-output"
 SHOTS.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 
-CANONICAL = "https://runlocaltools.com/StormOrbit/"
+CANONICAL = "https://stormorbit.runlocaltools.com/"
 DISCLAIMER = "DRAFT SWPPP & inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit."
 DISCLAIMER_PDF = DISCLAIMER.replace("—", "-")  # pdf-lib base fonts map em dash to hyphen
 
@@ -118,7 +118,7 @@ def static_checks(base):
     check("index H1 present", "<h1>" in idx and "SWPPP" in idx)
     check("index has 3 tabs", idx.count('class="tab') >= 3 and 'data-tab="swppp"' in idx and 'data-tab="inspect"' in idx and 'data-tab="pro"' in idx)
     check("index has toolbar buttons", all(x in idx for x in ['id="btnSaveJson"', 'id="btnLoadJson"', 'id="btnSwpppPdf"', 'id="btnInspectPdf"']))
-    check("footer hub + sister links", "runlocaltools.com/" in idx and all(u in idx for u in ["snipbg.runlocaltools.com", "textorbit.runlocaltools.com", "signlane.runlocaltools.com", "gridtosheet.runlocaltools.com", "waveorbit.runlocaltools.com", "upscalenest.runlocaltools.com", "invoorbit.runlocaltools.com", "saveimageas.runlocaltools.com"]))
+    check("footer hub + sister links", "runlocaltools.com/" in idx and all(u in idx for u in ["snipbg.runlocaltools.com", "textorbit.runlocaltools.com", "signlane.runlocaltools.com", "gridtosheet.runlocaltools.com", "waveorbit.runlocaltools.com", "upscalenest.runlocaltools.com", "invoorbit.runlocaltools.com", "saveimageas.runlocaltools.com", "payapporbit.runlocaltools.com", "sdsorbit.runlocaltools.com", "superbillorbit.runlocaltools.com", "leaseorbit.runlocaltools.com", "nutrilabelorbit.runlocaltools.com", "esaorbit.runlocaltools.com", "medchronorbit.runlocaltools.com"]))
 
     # JSON-LD
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', idx, re.S)
@@ -150,7 +150,7 @@ def static_checks(base):
     check("sitemap has canonical + pages", CANONICAL in locs and CANONICAL + "faq.html" in locs and CANONICAL + "about.html" in locs and CANONICAL + "privacy.html" in locs)
 
     st, rb = fetch(base + "/robots.txt")
-    check("robots sitemap line", st == 200 and "Sitemap: https://runlocaltools.com/StormOrbit/sitemap.xml" in rb.decode())
+    check("robots sitemap line", st == 200 and "Sitemap: https://stormorbit.runlocaltools.com/sitemap.xml" in rb.decode())
 
     st, mf = fetch(base + "/manifest.webmanifest")
     m = json.loads(mf)
