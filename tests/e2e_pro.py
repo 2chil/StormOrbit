@@ -121,7 +121,7 @@ async def main():
     check("static: index loads pro.js before app.js", idx.index('src="assets/pro.js"') < idx.index('src="assets/app.js"'))
     check("static: Pro tools present in panel", all(x in idx for x in ['id="proSaveSiteBtn"', 'id="proLogoBtn"', 'id="proSignSaveBtn"', 'id="proInspectionZipBtn"']))
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-    check("static: sw.js caches pro.js and bumped cache", "./assets/pro.js" in sw and "stormorbit-v3" in sw)
+    check("static: sw.js caches pro.js and bumped cache", "./assets/pro.js" in sw and "stormorbit-v4" in sw)
 
     async with async_playwright() as pw:
         browser = await pw.chromium.launch()

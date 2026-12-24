@@ -134,7 +134,7 @@ def static_checks():
     check("live manifest PWA", m.get("display") == "standalone" and m.get("start_url") == "./" and len(m.get("icons", [])) >= 2)
 
     st, sw, _ = http_get(LIVE + "sw.js")
-    check("live sw.js caches local assets + v3", "caches.open" in sw.decode() and "./assets/app.js" in sw.decode() and "stormorbit-v3" in sw.decode() and "./assets/consent.js" in sw.decode())
+    check("live sw.js caches local assets + v4", "caches.open" in sw.decode() and "./assets/app.js" in sw.decode() and "stormorbit-v4" in sw.decode() and "./assets/consent.js" in sw.decode())
 
     for name, canon in {"about.html": CANON + "about.html", "faq.html": CANON + "faq.html", "privacy.html": CANON + "privacy.html"}.items():
         st, b, _ = http_get(LIVE + name)

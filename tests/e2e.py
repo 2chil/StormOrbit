@@ -159,7 +159,7 @@ def static_checks(base):
     check("manifest PWA", st == 200 and m.get("display") == "standalone" and m.get("start_url") == "./" and len(m.get("icons", [])) >= 2, m)
 
     st, sw = fetch(base + "/sw.js")
-    check("sw.js caches local assets + v3", st == 200 and "caches.open" in sw.decode() and "./assets/app.js" in sw.decode() and "stormorbit-v3" in sw.decode() and "./assets/consent.js" in sw.decode())
+    check("sw.js caches local assets + v4", st == 200 and "caches.open" in sw.decode() and "./assets/app.js" in sw.decode() and "stormorbit-v4" in sw.decode() and "./assets/consent.js" in sw.decode())
 
     for a in ["assets/style.css", "assets/library.js", "assets/app.js", "assets/vendor/pdf-lib.min.js", "assets/favicon.svg", "assets/og-image.png", "assets/icon-192.png", "assets/icon-512.png"]:
         st, body = fetch(base + "/" + a)
