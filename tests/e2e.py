@@ -88,6 +88,7 @@ def static_checks(base):
         "privacy.html": "Privacy", "404.html": "404",
         "swppp-template.html": "SWPPP template", "swppp-inspection-checklist.html": "SWPPP inspection checklist",
         "stormwater-inspection-report-template.html": "Stormwater inspection report template", "free-swppp-builder.html": "Free SWPPP builder",
+        "sw2-alternative.html": "SW² alternative",
     }
     html = {}
     for name in pages:
@@ -148,8 +149,8 @@ def static_checks(base):
     root = ET.fromstring(sm)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall("s:url/s:loc", ns)]
-    check("sitemap 8 URLs", st == 200 and len(locs) == 8, locs)
-    check("sitemap has canonical + pages + pSEO", CANONICAL in locs and CANONICAL + "faq.html" in locs and CANONICAL + "about.html" in locs and CANONICAL + "privacy.html" in locs and all(CANONICAL + s in locs for s in ["swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html"]), locs)
+    check("sitemap 9 URLs", st == 200 and len(locs) == 9, locs)
+    check("sitemap has canonical + pages + pSEO", CANONICAL in locs and CANONICAL + "faq.html" in locs and CANONICAL + "about.html" in locs and CANONICAL + "privacy.html" in locs and all(CANONICAL + s in locs for s in ["swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html", "sw2-alternative.html"]), locs)
 
     st, rb = fetch(base + "/robots.txt")
     check("robots sitemap line", st == 200 and "Sitemap: https://stormorbit.runlocaltools.com/sitemap.xml" in rb.decode())

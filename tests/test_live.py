@@ -106,7 +106,7 @@ def static_checks():
 
     for p in ["about.html", "faq.html", "privacy.html", "404.html", "robots.txt", "sitemap.xml", "manifest.webmanifest", "sw.js",
               "THIRD_PARTY_LICENSES.md", "README.md",
-              "swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html",
+              "swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html", "sw2-alternative.html",
               "assets/style.css", "assets/library.js", "assets/app.js", "assets/pro.js", "assets/consent.js", "assets/ga-init.js",
               "assets/vendor/pdf-lib.min.js", "assets/og-image.png", "assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png"]:
         st, b, _ = http_get(LIVE + p)
@@ -117,8 +117,8 @@ def static_checks():
     root = ET.fromstring(sm)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall("s:url/s:loc", ns)]
-    check("live sitemap 8 URLs", len(locs) == 8 and CANON in smt and CANON + "faq.html" in locs, locs)
-    check("live sitemap has pSEO pages", all(CANON + s in locs for s in ["swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html"]), locs)
+    check("live sitemap 9 URLs", len(locs) == 9 and CANON in smt and CANON + "faq.html" in locs, locs)
+    check("live sitemap has pSEO pages", all(CANON + s in locs for s in ["swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html", "sw2-alternative.html"]), locs)
 
     st, rb, _ = http_get(LIVE + "robots.txt")
     check("live robots sitemap", b"Sitemap: https://stormorbit.runlocaltools.com/sitemap.xml" in rb)
