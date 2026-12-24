@@ -119,10 +119,15 @@
 </header>
 
 <main>
-  <section class="container hero" id="tool">
+  <section class="container hero" id="top">
     <span class="eyebrow"><span class="dot"></span>100% browser-local · no upload · no account</span>
     <h1>Draft a construction <span class="grad">SWPPP</span> and weekly stormwater inspections — in your browser.</h1>
     <p class="lead">Fill in project details, pick BMPs from a 20-control library, and log EPA CGP-style inspections with rainfall, Pass/Fail/N/A results, corrective actions and captioned site photos. Export clean vector PDFs with pdf-lib. Nothing leaves your tab.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#tool">Draft a SWPPP — free</a>
+      <a class="btn-secondary" href="#pro">See Pro — $19 once</a>
+    </div>
+    <p class="hero-answer"><strong>Free:</strong> the full DRAFT SWPPP builder, 20-control BMP library, inspection log with photos and unlimited vector PDF exports — no account, no watermark. <strong>Pro is $19 once</strong> (not a subscription): unlimited saved sites, logo and signature block, and an annual inspection ZIP. <a href="#pro">Compare Free vs Pro →</a></p>
     <div class="trust-row">
       <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l6 2.5V10c0 3.8-2.6 6.9-6 8-3.4-1.1-6-4.2-6-8V4.5L10 2z"/></svg>Zero upload</span>
       <span class="chip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l6 2.5V10c0 3.8-2.6 6.9-6 8-3.4-1.1-6-4.2-6-8V4.5L10 2z"/></svg>BMP library · 20 controls</span>
@@ -136,7 +141,7 @@
     </div>
   </section>
 
-  <section class="container tool-shell">
+  <section class="container tool-shell" id="tool">
     <div class="tool-top">
       <div class="tab-row" role="tablist" aria-label="StormOrbit sections">
         <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="swppp">1 · SWPPP Draft</button>
@@ -550,6 +555,34 @@
       <div class="disclaimer-inline">DRAFT SWPPP &amp; inspection log builder — not engineering advice, legal opinion, or EPA/state stormwater permit certification. Verify requirements against your applicable federal EPA CGP or state NPDES general permit.</div>
     </div>
   </section>
+  <section class="container" id="pro" style="padding-bottom:34px">
+    <div class="card">
+      <span class="pro-pill">Pro — $19 one-time · Lifetime license</span>
+      <h2 style="margin:12px 0 6px">StormOrbit Pro — $19 one-time</h2>
+      <p class="small muted" style="margin:0">The free builder stays free: the SWPPP draft, 20-BMP checklist, inspections, photos, vector PDFs and JSON backups are not limited. Pro adds a local site library, an annual inspection ZIP and your company logo and signature block.</p>
+      <h3 class="cmp-title">Free vs Pro — $19 once</h3>
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+          <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col" class="col-ours">Pro — $19 once</th></tr></thead>
+          <tbody>
+            <tr><td>SWPPP draft + 20-control BMP library</td><td>Included</td><td class="col-ours">Same</td></tr>
+            <tr><td>Inspection log — Pass / Fail / N/A, corrective actions, photos</td><td>Unlimited</td><td class="col-ours">Same</td></tr>
+            <tr><td>Exports — Letter vector PDF, JSON backup, offline use</td><td>No watermark</td><td class="col-ours">Same</td></tr>
+            <tr><td>Saved site library (in this browser)</td><td>1 saved site</td><td class="col-ours">Unlimited</td></tr>
+            <tr><td>Company logo + signature block on PDFs</td><td>Not included</td><td class="col-ours">Included</td></tr>
+            <tr><td>Annual inspection ZIP — one PDF per saved inspection</td><td>Not included</td><td class="col-ours">Included</td></tr>
+            <tr><td>Price</td><td>Free forever</td><td class="col-ours">$19 one-time · no subscription</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pro-buy">
+        <a class="btn-primary" href="https://2chil.gumroad.com/l/stormorbit-pro" target="_blank" rel="noopener">Buy StormOrbit Pro — $19</a>
+        <a class="btn-secondary" href="#tool">Open the builder — free</a>
+      </div>
+      <p class="small muted" style="margin-top:10px">Checkout is handled by Gumroad. License keys are verified with Gumroad's license API — your site data, BMPs and inspections are never sent anywhere. To activate a key you already bought, open the 3 · Pro tab in the builder and click “Already bought? Activate license”.</p>
+    </div>
+  </section>
+
   <section class="container" id="guides" style="padding-bottom:34px">
     <div class="card">
       <h2>SWPPP &amp; stormwater inspection guides</h2>
@@ -598,7 +631,7 @@
     <ul class="modal-features"><li>Unlimited saved sites in a local site library</li><li>Annual inspection ZIP — one PDF per saved inspection</li><li>Custom company logo and signature block on PDFs</li><li>Priority email support — the free tool stays free forever</li></ul>
     <div class="modal-buy-row">
       <a class="btn-primary" id="proModalBuy" href="https://2chil.gumroad.com/l/stormorbit-pro" target="_blank" rel="noopener">Buy on Gumroad — $19</a>
-      <span class="modal-buy-note">Opens Gumroad checkout in a new tab. Your key appears on the receipt and by email.</span>
+      <span class="modal-buy-note">One-time $19, no subscription. Opens Gumroad checkout in a new tab — your key appears on the receipt and by email; your site data, BMPs and inspections stay in your browser and are never sent anywhere.</span>
     </div>
     <div class="modal-divider"><span>Already bought? Activate your license</span></div>
     <div class="modal-activate" id="modalActivate">
