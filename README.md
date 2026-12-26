@@ -16,7 +16,7 @@ A free, 100% browser-local drafting tool for construction stormwater paperwork:
 ```
 index.html            builder (tabs: SWPPP Draft · Inspection Log · Pro)
 about.html faq.html privacy.html 404.html
-swppp-template.html swppp-inspection-checklist.html stormwater-inspection-report-template.html free-swppp-builder.html sw2-alternative.html
+swppp-template.html swppp-inspection-checklist.html stormwater-inspection-report-template.html free-swppp-builder.html sw2-alternative.html safetyculture-alternative.html
 assets/app.js         UI, state, PDF builders, photos, JSON
 assets/library.js     permit reference summaries + BMP library
 assets/style.css

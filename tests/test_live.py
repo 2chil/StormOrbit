@@ -106,7 +106,7 @@ def static_checks():
 
     for p in ["about.html", "faq.html", "privacy.html", "404.html", "robots.txt", "sitemap.xml", "manifest.webmanifest", "sw.js",
               "THIRD_PARTY_LICENSES.md", "README.md",
-              "swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html", "sw2-alternative.html",
+              "swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html", "sw2-alternative.html", "safetyculture-alternative.html",
               "assets/style.css", "assets/library.js", "assets/app.js", "assets/pro.js", "assets/consent.js", "assets/ga-init.js",
               "assets/vendor/pdf-lib.min.js", "assets/og-image.png", "assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png"]:
         st, b, _ = http_get(LIVE + p)
@@ -117,8 +117,20 @@ def static_checks():
     root = ET.fromstring(sm)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall("s:url/s:loc", ns)]
-    check("live sitemap 9 URLs", len(locs) == 9 and CANON in smt and CANON + "faq.html" in locs, locs)
-    check("live sitemap has pSEO pages", all(CANON + s in locs for s in ["swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html", "sw2-alternative.html"]), locs)
+    check("live sitemap 10 URLs", len(locs) == 10 and CANON in smt and CANON + "faq.html" in locs, locs)
+    check("live sitemap has pSEO pages", all(CANON + s in locs for s in ["swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html", "sw2-alternative.html", "safetyculture-alternative.html"]), locs)
+
+    st, scb, _ = http_get(LIVE + "safetyculture-alternative.html")
+    sch = scb.decode("utf-8", "ignore")
+    sct = re.search(r"<title>([^<]+)</title>", sch).group(1)
+    scd = re.search(r'<meta name="description" content="([^"]+)"', sch).group(1)
+    sc_ld = json.loads(re.findall(r'<script type="application/ld\+json">(.*?)</script>', sch, re.S)[0])
+    sc_types = [n.get("@type") for n in sc_ld.get("@graph", [])]
+    sc_faq = [n for n in sc_ld.get("@graph", []) if n.get("@type") == "FAQPage"][0]["mainEntity"]
+    check("live safetyculture title 55-62 / desc 135-158", 55 <= len(sct) <= 62 and 135 <= len(scd.replace("&amp;", "&")) <= 158, (len(sct), len(scd)))
+    check("live safetyculture JSON-LD WebPage+BreadcrumbList+FAQPage 6", all(t in sc_types for t in ["WebPage", "BreadcrumbList", "FAQPage"]) and len(sc_faq) == 6, sc_types)
+    check("live safetyculture 2 pro-cta + Gumroad $19 + Qualified Inspector", sch.count('class="pro-cta"') == 2 and sch.count("https://2chil.gumroad.com/l/stormorbit-pro") == 2 and "Qualified Inspector" in sch)
+    check("live safetyculture linked from home + sw2", 'href="safetyculture-alternative.html"' in idx and 'href="safetyculture-alternative.html"' in (http_get(LIVE + "sw2-alternative.html")[1]).decode("utf-8", "ignore"))
 
     st, rb, _ = http_get(LIVE + "robots.txt")
     check("live robots sitemap", b"Sitemap: https://stormorbit.runlocaltools.com/sitemap.xml" in rb)

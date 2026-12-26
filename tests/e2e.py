@@ -89,6 +89,7 @@ def static_checks(base):
         "swppp-template.html": "SWPPP template", "swppp-inspection-checklist.html": "SWPPP inspection checklist",
         "stormwater-inspection-report-template.html": "Stormwater inspection report template", "free-swppp-builder.html": "Free SWPPP builder",
         "sw2-alternative.html": "SW² alternative",
+        "safetyculture-alternative.html": "SafetyCulture alternative",
     }
     html = {}
     for name in pages:
@@ -149,8 +150,30 @@ def static_checks(base):
     root = ET.fromstring(sm)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall("s:url/s:loc", ns)]
-    check("sitemap 9 URLs", st == 200 and len(locs) == 9, locs)
-    check("sitemap has canonical + pages + pSEO", CANONICAL in locs and CANONICAL + "faq.html" in locs and CANONICAL + "about.html" in locs and CANONICAL + "privacy.html" in locs and all(CANONICAL + s in locs for s in ["swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html", "sw2-alternative.html"]), locs)
+    check("sitemap 10 URLs", st == 200 and len(locs) == 10, locs)
+    check("sitemap has canonical + pages + pSEO", CANONICAL in locs and CANONICAL + "faq.html" in locs and CANONICAL + "about.html" in locs and CANONICAL + "privacy.html" in locs and all(CANONICAL + s in locs for s in ["swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html", "free-swppp-builder.html", "sw2-alternative.html", "safetyculture-alternative.html"]), locs)
+
+    # SafetyCulture (Mitti) alternative pSEO page
+    sc = html["safetyculture-alternative.html"]
+    sc_title = re.search(r"<title>([^<]+)</title>", sc).group(1)
+    sc_desc = re.search(r'<meta name="description" content="([^"]+)"', sc).group(1)
+    check("safetyculture title 55-62 chars", 55 <= len(sc_title) <= 62, (len(sc_title), sc_title))
+    check("safetyculture description 135-158 chars", 135 <= len(sc_desc.replace("&amp;", "&")) <= 158, (len(sc_desc), sc_desc))
+    check("safetyculture canonical + og:url + og:description sync", '<link rel="canonical" href="' + CANONICAL + 'safetyculture-alternative.html"' in sc and '<meta property="og:url" content="' + CANONICAL + 'safetyculture-alternative.html"' in sc and '<meta property="og:description" content="' + sc_desc + '"' in sc and '<meta name="twitter:description" content="' + sc_desc + '"' in sc)
+    check("safetyculture 2 pro-cta blocks with Gumroad $19", sc.count('class="pro-cta"') == 2 and sc.count('https://2chil.gumroad.com/l/stormorbit-pro') == 2 and "$19 once, no subscription" in sc)
+    check("safetyculture disclaimer exact + Qualified Inspector note", DISCLAIMER in norm(sc.replace("&amp;", "&")) and "Qualified Inspector" in sc and "not affiliated" in sc)
+    sc_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', sc, re.S)
+    try:
+        scld = json.loads(sc_blocks[0])
+        scg = {n.get("@type"): n for n in scld.get("@graph", [])}
+        sc_faq = scg.get("FAQPage", {}).get("mainEntity", [])
+        sc_html_faq = re.findall(r'<div class="faq-item"><h3>(.*?)</h3><p>(.*?)</p></div>', sc, re.S)
+        check("safetyculture JSON-LD WebPage+BreadcrumbList+FAQPage 6", all(t in scg for t in ["WebPage", "BreadcrumbList", "FAQPage"]) and len(sc_faq) == 6, list(scg))
+        check("safetyculture FAQ HTML matches JSON-LD (6)", len(sc_html_faq) == 6 and all(sc_html_faq[i][0] == sc_faq[i]["name"] and sc_html_faq[i][1] == sc_faq[i]["acceptedAnswer"]["text"] for i in range(6)))
+        check("safetyculture JSON-LD name/description == title/description", scg["WebPage"]["name"] == sc_title and scg["WebPage"]["description"] == sc_desc)
+    except Exception as e:  # noqa
+        check("safetyculture JSON-LD parses", False, str(e))
+    check("safetyculture mutual links (index + sw2 + guides)", 'href="safetyculture-alternative.html"' in idx and 'href="safetyculture-alternative.html"' in html["sw2-alternative.html"] and all('href="safetyculture-alternative.html"' in html[g] for g in ["free-swppp-builder.html", "swppp-template.html", "swppp-inspection-checklist.html", "stormwater-inspection-report-template.html"]))
 
     st, rb = fetch(base + "/robots.txt")
     check("robots sitemap line", st == 200 and "Sitemap: https://stormorbit.runlocaltools.com/sitemap.xml" in rb.decode())
